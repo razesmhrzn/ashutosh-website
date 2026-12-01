@@ -7,7 +7,7 @@ import {
   ArrowUpRight, BedDouble, BrushCleaning, Building2, Check, ChevronDown, ClipboardList, Clock,
   Cog, FlaskConical, Hand, HeartPulse, Hotel, Menu, MessageSquareText, PanelTop, RotateCcw,
   School, Search, ShieldCheck, Shirt, Sparkles, ScrollText, Send, SlidersHorizontal,
-  Wind, BriefcaseBusiness, PackageSearch, MapPin, Box, CheckCircle2, AlertCircle, Mail, Phone
+  Wind, BriefcaseBusiness, PackageSearch, MapPin, Box, Trash2, CheckCircle2, AlertCircle, Mail, Phone
 } from "lucide-react";
 import { categories, categoryBySlug, consultationMessage, productById, products, type Product } from "@/lib/site-data";
 import { business } from "@/lib/business-config";
@@ -17,7 +17,7 @@ import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
 
-const iconMap = { FlaskConical, BrushCleaning, Cog, ScrollText, PanelTop, Hand, Wind, BedDouble, Shirt, ShieldCheck };
+const iconMap = { FlaskConical, BrushCleaning, Cog, ScrollText, PanelTop, Hand, Wind, BedDouble, Shirt, ShieldCheck, Trash2 };
 const Icon = ({ name, size=22, strokeWidth=2 }:{name:string,size?:number,strokeWidth?:number}) => { const Component = iconMap[name as keyof typeof iconMap] || Box; return <Component size={size} strokeWidth={strokeWidth}/>; };
 const mainLinks = [["/","Home"],["/about-us","About Us"],["/products","Products"],["/contact","Contact"]];
 const productNavigationCategories = categories.filter(category=>category.slug!=="guest-room-amenities");
@@ -28,9 +28,10 @@ const placeholderCategoryPages:Record<string,{title:string,prefix:string}> = {
   "dispensing-systems":{title:"Dispensing Systems",prefix:"DS"},
   "air-care-fresheners":{title:"Air Care & Fresheners",prefix:"ACF"},
   "pest-control-solutions":{title:"Pest Control Solutions",prefix:"PCS"},
-  "cleaning-tools-equipment":{title:"Cleaning Tools & Equipment",prefix:"CTE"},
-  "papers-disposables":{title:"Papers & Disposables",prefix:"PD"},
-  "hand-hygiene-soaps":{title:"Hand Hygiene & Soaps",prefix:"HHS"},
+  "cleaning-tools-equipment":{title:"Cleaning Tools, Safety & Utility",prefix:"CTE"},
+  "papers-disposables":{title:"Paper Products & Disposables",prefix:"PD"},
+  "hand-hygiene-soaps":{title:"Hand & Body Hygiene",prefix:"HHS"},
+  "waste-bins-garbage-liners":{title:"Waste Bins & Garbage Liners",prefix:"WGB"},
   "linens-guest-apparel":{title:"Room Amenities & Guest Apparel",prefix:"RAGA"},
 };
 const clcPlaceholders = [
@@ -38,14 +39,15 @@ const clcPlaceholders = [
 ] as const;
 const homepageCategoryHeadings:Record<string,[string,string]> = {
   "cleaning-laundry-chemicals":["Cleaning & Laundry Chemicals",""],
-  "cleaning-tools-equipment":["Cleaning Tools & Equipment",""],
+  "cleaning-tools-equipment":["Cleaning Tools, Safety & Utility",""],
   "machinery-spare-parts":["Machinery & Spare Parts",""],
-  "papers-disposables":["Papers & Disposables",""],
+  "papers-disposables":["Paper Products & Disposables",""],
   "dispensing-systems":["Dispensing Systems",""],
-  "hand-hygiene-soaps":["Hand Hygiene & Soaps",""],
+  "hand-hygiene-soaps":["Hand & Body Hygiene",""],
   "air-care-fresheners":["Air Care & Fresheners",""],
   "linens-guest-apparel":["Room Amenities & Guest Apparel",""],
-  "pest-control-solutions":["Pest Control Solutions",""]
+  "pest-control-solutions":["Pest Control Solutions",""],
+  "waste-bins-garbage-liners":["Waste Bins & Garbage Liners",""]
 };
 const heroImages = Array.from({length:15},(_,index)=>`/assets/hs${String(index+1).padStart(2,"0")}.jpg`);
 const heroHeadlines = [
@@ -349,7 +351,7 @@ function CategoryPage({slug,openConsult}:{slug:string,openConsult:()=>void}) {
         </div>
       </div>
     </section>
-    <section className="section shell product-range-section products-page-grid products-index-catalogue simplified-category-page static-category-range tools-category-catalogue" aria-label="Cleaning Tools & Equipment product spaces">
+    <section className="section shell product-range-section products-page-grid products-index-catalogue simplified-category-page static-category-range tools-category-catalogue" aria-label="Cleaning Tools, Safety & Utility product spaces">
       <CategoryPlaceholderGrid prefix="CTE" count={15}/>
     </section>
   </div>;
