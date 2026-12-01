@@ -342,7 +342,7 @@ function CategoryPage({slug,openConsult}:{slug:string,openConsult:()=>void}) {
     <section className="products-index-hero" aria-labelledby="cleaning-tools-equipment-title">
       <div className="shell products-index-hero-layout">
         <div className="products-index-hero-copy">
-          <h1 id="cleaning-tools-equipment-title"><span>Cleaning Tools</span><span>&amp; Equipment</span></h1>
+          <h1 id="cleaning-tools-equipment-title"><span>Cleaning Tools, Safety</span><span>&amp; Utility</span></h1>
         </div>
         <div className="products-index-hero-art" aria-hidden="true">
           <span className="clc-orbit clc-orbit-one"/><span className="clc-orbit clc-orbit-two"/>
