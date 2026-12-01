@@ -49,6 +49,18 @@ const homepageCategoryHeadings:Record<string,[string,string]> = {
   "pest-control-solutions":["Pest Control Solutions",""],
   "waste-bins-garbage-liners":["Waste Bins & Garbage Liners",""]
 };
+const categoryImages:Record<string,string> = {
+  "cleaning-laundry-chemicals":"/assets/categories/cleaning-laundry-chemicals.png",
+  "cleaning-tools-equipment":"/assets/categories/cleaning-tools-safety-utility.png",
+  "machinery-spare-parts":"/assets/categories/machinery-spare-parts.png",
+  "papers-disposables":"/assets/categories/paper-products-disposables.png",
+  "dispensing-systems":"/assets/categories/dispensing-systems.png",
+  "hand-hygiene-soaps":"/assets/categories/hand-body-hygiene.png",
+  "air-care-fresheners":"/assets/categories/air-care-fresheners.png",
+  "linens-guest-apparel":"/assets/categories/room-amenities-guest-apparel.png",
+  "pest-control-solutions":"/assets/categories/pest-control-solutions.png",
+  "waste-bins-garbage-liners":"/assets/categories/waste-bins-garbage-liners.png"
+};
 const heroImages = Array.from({length:15},(_,index)=>`/assets/hs${String(index+1).padStart(2,"0")}.jpg`);
 const heroHeadlines = [
   "The right Supplies for a Cleaner, Safer Facility",
@@ -67,7 +79,8 @@ const homepageCategoryDescriptions:Record<string,string> = {
   "cleaning-tools-equipment":"Browse illustrative tools and equipment that support cleaning teams across different spaces and routines.",
   "papers-disposables":"Explore illustrative paper and disposable product types for washrooms, housekeeping and general facility use.",
   "hand-hygiene-soaps":"Review illustrative handwash and soap categories for institutional and commercial washroom requirements.",
-  "linens-guest-apparel":"Explore illustrative linen and guest apparel types and discuss material, size and presentation requirements."
+  "linens-guest-apparel":"Explore illustrative linen and guest apparel types and discuss material, size and presentation requirements.",
+  "waste-bins-garbage-liners":"Explore illustrative waste-collection products for washrooms, housekeeping, offices and facility operations."
 };
 const homepageCategoryExamples:Record<string,string> = {
   "cleaning-laundry-chemicals":"Floor Cleaners, Glass Cleaners, Disinfectants, Degreasers, Toilet Cleaners, Laundry Detergents, Fabric Conditioners, Stain Removers etc.",
@@ -78,7 +91,8 @@ const homepageCategoryExamples:Record<string,string> = {
   "cleaning-tools-equipment":"Mops, Buckets, Wringers, Brushes, Squeegees, Dusters, Cleaning Carts, Warning Signs, Microfiber Products.",
   "papers-disposables":"Tissue Rolls, Paper Towels, Napkins, Garbage Bags, Disposable Gloves, Masks, Cups, Related Consumables.",
   "hand-hygiene-soaps":"Liquid Hand Wash, Foam Soap, Hand Sanitizer, Antibacterial Solutions, Industrial Hand Cleaners.",
-  "linens-guest-apparel":"Toiletries, Dental Kits, Shaving Kits, Slippers, Room-Care Items, Hospitality Consumables, Housekeeping Apparel."
+  "linens-guest-apparel":"Toiletries, Dental Kits, Shaving Kits, Slippers, Room-Care Items, Hospitality Consumables, Housekeeping Apparel.",
+  "waste-bins-garbage-liners":"Waste Bins, Garbage Liners, Recycling Bins, Pedal Bins, Bin Liners, Waste Bags."
 };
 const popularBrandLogos = [
   ["Godrej", "3840px-Godrej_Logo.svg.png"], ["Whisper", "346245.png"], ["Ariel", "ariel-logo.png"], ["Ecogenics", "ecogenics.png"],
@@ -435,11 +449,10 @@ function CategoryGrid({detailed=false,homepage=false,staticDisplay=false}:{detai
     .map((category,index)=>({category,index}))
     .filter(({category})=>!homepage||category.slug!=="guest-room-amenities");
   return <div className={`category-grid ${detailed?"detailed":""}`}>{visibleCategories.map(({category:c,index})=>{
-    const imageNumber=String(index+1).padStart(2,"0");
     const displayName=homepage&&c.slug==="linens-guest-apparel"?"Room Amenities & Guest Apparel":detailed?c.name:c.shortName;
     const headingLines=homepageCategoryHeadings[c.slug];
     const heading=homepage&&headingLines?headingLines.filter(Boolean).join(" "):displayName;
-    return <article className="category-card" key={c.slug}><Link className={`category-media tone-${index%5}`} href={`/products/${c.slug}`} aria-label={`View ${displayName}`}><Image src={`/assets/${imageNumber}.jpg`} fill sizes={detailed?"(max-width: 760px) 100vw, 33vw":"(max-width: 520px) 100vw, (max-width: 760px) 50vw, 33vw"} alt={`${displayName} product examples`}/>{detailed&&<span className="category-icon"><Icon name={c.icon} size={32}/></span>}</Link><h3>{heading}</h3>{homepage&&!staticDisplay&&<div className="category-hover-copy"><p>{homepageCategoryDescriptions[c.slug]}</p><p className="category-hover-examples"><strong>May include:</strong> {homepageCategoryExamples[c.slug]}</p></div>}{!homepage&&<p>{c.description}</p>}{detailed&&<p className="examples"><strong>May include:</strong> {c.examples.join(", ")}.</p>}{!homepage&&<Link className="button secondary card-button" href={`/products/${c.slug}`}>View Products</Link>}</article>
+    return <article className="category-card" key={c.slug}><Link className={`category-media tone-${index%5}`} href={`/products/${c.slug}`} aria-label={`View ${displayName}`}><Image src={categoryImages[c.slug]} fill sizes={detailed?"(max-width: 760px) 100vw, 33vw":"(max-width: 520px) 100vw, (max-width: 760px) 50vw, 33vw"} alt={`${displayName} product examples`}/>{detailed&&<span className="category-icon"><Icon name={c.icon} size={32}/></span>}</Link><h3>{heading}</h3>{homepage&&!staticDisplay&&<div className="category-hover-copy"><p>{homepageCategoryDescriptions[c.slug]}</p><p className="category-hover-examples"><strong>May include:</strong> {homepageCategoryExamples[c.slug]}</p></div>}{!homepage&&<p>{c.description}</p>}{detailed&&<p className="examples"><strong>May include:</strong> {c.examples.join(", ")}.</p>}{!homepage&&<Link className="button secondary card-button" href={`/products/${c.slug}`}>View Products</Link>}</article>
   })}</div>;
 }
 
