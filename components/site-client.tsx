@@ -19,7 +19,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 
 const iconMap = { FlaskConical, BrushCleaning, Cog, ScrollText, PanelTop, Hand, Wind, BedDouble, Shirt, ShieldCheck, Trash2 };
 const Icon = ({ name, size=22, strokeWidth=2 }:{name:string,size?:number,strokeWidth?:number}) => { const Component = iconMap[name as keyof typeof iconMap] || Box; return <Component size={size} strokeWidth={strokeWidth}/>; };
-const mainLinks = [["/","Home"],["/about-us","About Us"],["/products","Products"],["/contact","Contact"]];
+const mainLinks = [["/","Home"],["/about-us","About Us"],["/products","Products"],["/blog","Blog"],["/contact","Contact"]];
 const productNavigationCategories = categories.filter(category=>category.slug!=="guest-room-amenities");
 const navigationCategoryName = (slug:string,name:string) => slug==="linens-guest-apparel"?"Room Amenities & Guest Apparel":name;
 const placeholderCategoryPages:Record<string,{title:string,prefix:string}> = {
@@ -236,12 +236,13 @@ function Header({pathname,openConsult}:{pathname:string,openConsult:()=>void}) {
           <div className="nav-combo"><Link href="/products" aria-current={isCurrent(pathname,"/products")?"page":undefined} onClick={resetPageScroll}>PRODUCTS</Link><button type="button" aria-label="Show product categories" aria-expanded={productsOpen} aria-controls="product-mega-menu" onMouseEnter={()=>setProductsOpen(true)} onFocus={()=>setProductsOpen(true)} onClick={()=>setProductsOpen(true)}><ChevronDown size={17}/></button></div>
           {productsOpen&&<div className="mega-menu" id="product-mega-menu"><div className="mega-links">{productNavigationCategories.map(c=><Link key={c.slug} href={`/products/${c.slug}`} aria-current={pathname===`/products/${c.slug}`?"page":undefined} onClick={()=>setProductsOpen(false)}><span className="category-mini"><Icon name={c.icon} size={19} strokeWidth={1.35}/></span><span className="mega-link-label"><span>{navigationCategoryName(c.slug,c.shortName)}</span></span></Link>)}</div></div>}
         </div>
+        <Link href="/blog" aria-current={pathname==="/blog"?"page":undefined} onClick={resetPageScroll}>BLOG</Link>
         <Link href="/contact" aria-current={pathname==="/contact"?"page":undefined} onClick={resetPageScroll}>CONTACT</Link>
       </nav>
       <Sheet>
         <SheetTrigger asChild><button className="menu-button" aria-label="Open navigation"><Menu/></button></SheetTrigger>
         <SheetContent className="mobile-sheet"><SheetHeader className="sr-only"><SheetTitle>Navigation</SheetTitle></SheetHeader>
-          <nav className="mobile-nav" aria-label="Mobile navigation"><SheetClose asChild><Link href="/" aria-current={pathname==="/"?"page":undefined} onClick={resetPageScroll}>HOME</Link></SheetClose><SheetClose asChild><Link href="/about-us" aria-current={isCurrent(pathname,"/about-us")?"page":undefined} onClick={resetPageScroll}>ABOUT US</Link></SheetClose><details open={pathname.startsWith("/products")}><summary>PRODUCTS <ChevronDown size={17}/></summary><div>{productNavigationCategories.map(c=><SheetClose asChild key={c.slug}><Link href={`/products/${c.slug}`} aria-current={pathname===`/products/${c.slug}`?"page":undefined}>{navigationCategoryName(c.slug,c.shortName)}</Link></SheetClose>)}</div></details><SheetClose asChild><Link href="/contact" aria-current={pathname==="/contact"?"page":undefined} onClick={resetPageScroll}>CONTACT</Link></SheetClose>
+          <nav className="mobile-nav" aria-label="Mobile navigation"><SheetClose asChild><Link href="/" aria-current={pathname==="/"?"page":undefined} onClick={resetPageScroll}>HOME</Link></SheetClose><SheetClose asChild><Link href="/about-us" aria-current={isCurrent(pathname,"/about-us")?"page":undefined} onClick={resetPageScroll}>ABOUT US</Link></SheetClose><details open={pathname.startsWith("/products")}><summary>PRODUCTS <ChevronDown size={17}/></summary><div>{productNavigationCategories.map(c=><SheetClose asChild key={c.slug}><Link href={`/products/${c.slug}`} aria-current={pathname===`/products/${c.slug}`?"page":undefined}>{navigationCategoryName(c.slug,c.shortName)}</Link></SheetClose>)}</div></details><SheetClose asChild><Link href="/blog" aria-current={pathname==="/blog"?"page":undefined} onClick={resetPageScroll}>BLOG</Link></SheetClose><SheetClose asChild><Link href="/contact" aria-current={pathname==="/contact"?"page":undefined} onClick={resetPageScroll}>CONTACT</Link></SheetClose>
           </nav>
         </SheetContent>
       </Sheet>
