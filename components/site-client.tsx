@@ -205,6 +205,7 @@ export function SiteClient({ pathname }:{pathname:string}) {
       {pathname === "/" && <Home openConsult={openConsult}/>} 
       {(pathname === "/about-us" || pathname === "/about") && <About openConsult={openConsult}/>}
       {pathname === "/products" && <ProductsOverview openConsult={openConsult}/>}
+      {pathname === "/blog" && <Blog/>}
       {pathname === "/contact" && <Contact openConsult={openConsult}/>} 
       {pathname === "/privacy-policy" && <LegalPage kind="privacy"/>}
       {pathname === "/terms" && <LegalPage kind="terms"/>}
@@ -248,6 +249,15 @@ function Header({pathname,openConsult}:{pathname:string,openConsult:()=>void}) {
       </Sheet>
     </header>
   </>;
+}
+
+function Blog() {
+  const posts = [
+    ["Choosing the right cleaning supplies for your facility", "A practical starting point for comparing daily-use chemicals, tools and equipment across offices, hotels and shared facilities."],
+    ["Branded or generic: what should you compare?", "Look beyond the label and consider intended use, usage volume, packaging, compatibility and the total cost of routine supply."],
+    ["Building a more reliable housekeeping routine", "Simple procurement and replenishment habits can help cleaning teams stay prepared, consistent and responsive."],
+  ];
+  return <div className="blog-page"><section className="page-hero"><div className="shell page-hero-inner"><span className="eyebrow">Ashutosh Trade journal</span><h1>Practical ideas for cleaner, safer facilities</h1><p>Helpful notes on housekeeping supplies, facility care, hygiene routines and procurement in Nepal.</p></div></section><section className="section shell"><SectionHead eyebrow="Latest notes" title="Useful guidance for everyday facility work" copy="These sample articles are placeholders and can be replaced with approved blog content, product announcements or customer stories."/><div className="blog-grid">{posts.map(([title,copy],index)=><article className="blog-card" key={title}><span className="blog-card-number">0{index+1}</span><span className="eyebrow">Sample article</span><h2>{title}</h2><p>{copy}</p><Link className="text-link" href="/contact">Ask about this topic <ArrowUpRight size={16}/></Link></article>)}</div></section></div>;
 }
 
 function Home({openConsult}:{openConsult:()=>void}) {

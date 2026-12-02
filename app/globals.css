@@ -473,6 +473,8 @@ main{background:transparent}.site-header,.mega-menu{background:rgb(255 255 255/.
 .product-range-section .category-card h3{position:relative;z-index:2;display:flex;align-items:center;justify-content:flex-start;width:100%;min-height:76px;margin:0;padding:14px 18px;color:#2d795b;font-size:clamp(.975rem,1.475vw,1.3125rem);line-height:1.2;text-align:left;text-transform:none;white-space:normal;transform:none;transition:color .25s ease,transform .25s ease}
 .product-range-section .category-card:hover h3{color:#fff;transform:translateX(7px)}
 .social-icons>a{display:block;color:inherit}
+.blog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.blog-card{position:relative;padding:30px;background:#fff;border:1px solid var(--border);border-radius:18px;box-shadow:0 12px 30px rgb(17 48 68/.07);overflow:hidden}.blog-card-number{position:absolute;right:22px;top:16px;color:#dcefeb;font-size:3.5rem;font-weight:800;line-height:1}.blog-card h2{position:relative;max-width:310px;margin:16px 0 14px;color:#17352f;font-size:1.45rem;line-height:1.12}.blog-card p{color:#5b6c79;line-height:1.65}.blog-card .text-link{display:inline-flex;margin-top:12px;color:#2d795b}
+@media(max-width:900px){.blog-grid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.blog-grid{grid-template-columns:1fr}}
 
 @media(max-width:760px){
   .hero-showcase,.hero-overlay{min-height:600px}
@@ -955,3 +957,4 @@ main{background:transparent}.site-header,.mega-menu{background:rgb(255 255 255/.
   .products-index-page.tools-category-page .products-page-grid .category-card h3{font-size:clamp(1.08644rem,1.42928vw,1.41348rem)}
   .products-index-page.tools-category-page .cleaning-placeholder-grid .category-card h3{font-size:1.267875rem}
 }
+
