@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { categories, categoryBySlug, consultationMessage, productById, products, type Product } from "@/lib/site-data";
 import { business } from "@/lib/business-config";
+import { blogPostBySlug, publishedBlogPosts, type BlogPost } from "@/lib/blog";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -206,6 +207,7 @@ export function SiteClient({ pathname }:{pathname:string}) {
       {(pathname === "/about-us" || pathname === "/about") && <About openConsult={openConsult}/>}
       {pathname === "/products" && <ProductsOverview openConsult={openConsult}/>}
       {pathname === "/blog" && <Blog/>}
+      {pathname.startsWith("/blog/") && <BlogArticle post={blogPostBySlug[pathname.slice(6)]}/>}
       {pathname === "/contact" && <Contact openConsult={openConsult}/>} 
       {pathname === "/privacy-policy" && <LegalPage kind="privacy"/>}
       {pathname === "/terms" && <LegalPage kind="terms"/>}
@@ -237,12 +239,13 @@ function Header({pathname,openConsult}:{pathname:string,openConsult:()=>void}) {
           <div className="nav-combo"><Link href="/products" aria-current={isCurrent(pathname,"/products")?"page":undefined} onClick={resetPageScroll}>PRODUCTS</Link><button type="button" aria-label="Show product categories" aria-expanded={productsOpen} aria-controls="product-mega-menu" onMouseEnter={()=>setProductsOpen(true)} onFocus={()=>setProductsOpen(true)} onClick={()=>setProductsOpen(true)}><ChevronDown size={17}/></button></div>
           {productsOpen&&<div className="mega-menu" id="product-mega-menu"><div className="mega-links">{productNavigationCategories.map(c=><Link key={c.slug} href={`/products/${c.slug}`} aria-current={pathname===`/products/${c.slug}`?"page":undefined} onClick={()=>setProductsOpen(false)}><span className="category-mini"><Icon name={c.icon} size={19} strokeWidth={1.35}/></span><span className="mega-link-label"><span>{navigationCategoryName(c.slug,c.shortName)}</span></span></Link>)}</div></div>}
         </div>
+        <Link href="/blog" aria-current={pathname.startsWith("/blog")?"page":undefined} onClick={resetPageScroll}>BLOG</Link>
         <Link href="/contact" aria-current={pathname==="/contact"?"page":undefined} onClick={resetPageScroll}>CONTACT</Link>
       </nav>
       <Sheet>
         <SheetTrigger asChild><button className="menu-button" aria-label="Open navigation"><Menu/></button></SheetTrigger>
         <SheetContent className="mobile-sheet"><SheetHeader className="sr-only"><SheetTitle>Navigation</SheetTitle></SheetHeader>
-          <nav className="mobile-nav" aria-label="Mobile navigation"><SheetClose asChild><Link href="/" aria-current={pathname==="/"?"page":undefined} onClick={resetPageScroll}>HOME</Link></SheetClose><SheetClose asChild><Link href="/about-us" aria-current={isCurrent(pathname,"/about-us")?"page":undefined} onClick={resetPageScroll}>ABOUT US</Link></SheetClose><details open={pathname.startsWith("/products")}><summary>PRODUCTS <ChevronDown size={17}/></summary><div>{productNavigationCategories.map(c=><SheetClose asChild key={c.slug}><Link href={`/products/${c.slug}`} aria-current={pathname===`/products/${c.slug}`?"page":undefined}>{navigationCategoryName(c.slug,c.shortName)}</Link></SheetClose>)}</div></details><SheetClose asChild><Link href="/contact" aria-current={pathname==="/contact"?"page":undefined} onClick={resetPageScroll}>CONTACT</Link></SheetClose>
+          <nav className="mobile-nav" aria-label="Mobile navigation"><SheetClose asChild><Link href="/" aria-current={pathname==="/"?"page":undefined} onClick={resetPageScroll}>HOME</Link></SheetClose><SheetClose asChild><Link href="/about-us" aria-current={isCurrent(pathname,"/about-us")?"page":undefined} onClick={resetPageScroll}>ABOUT US</Link></SheetClose><details open={pathname.startsWith("/products")}><summary>PRODUCTS <ChevronDown size={17}/></summary><div>{productNavigationCategories.map(c=><SheetClose asChild key={c.slug}><Link href={`/products/${c.slug}`} aria-current={pathname===`/products/${c.slug}`?"page":undefined}>{navigationCategoryName(c.slug,c.shortName)}</Link></SheetClose>)}</div></details><SheetClose asChild><Link href="/blog" aria-current={pathname.startsWith("/blog")?"page":undefined} onClick={resetPageScroll}>BLOG</Link></SheetClose><SheetClose asChild><Link href="/contact" aria-current={pathname==="/contact"?"page":undefined} onClick={resetPageScroll}>CONTACT</Link></SheetClose>
           </nav>
         </SheetContent>
       </Sheet>
@@ -251,12 +254,24 @@ function Header({pathname,openConsult}:{pathname:string,openConsult:()=>void}) {
 }
 
 function Blog() {
-  const posts = [
-    ["Choosing the right cleaning supplies for your facility", "A practical starting point for comparing daily-use chemicals, tools and equipment across offices, hotels and shared facilities."],
-    ["Branded or generic: what should you compare?", "Look beyond the label and consider intended use, usage volume, packaging, compatibility and the total cost of routine supply."],
-    ["Building a more reliable housekeeping routine", "Simple procurement and replenishment habits can help cleaning teams stay prepared, consistent and responsive."],
-  ];
-  return <div className="blog-page"><section className="page-hero"><div className="shell page-hero-inner"><span className="eyebrow">Ashutosh Trade journal</span><h1>Practical ideas for cleaner, safer facilities</h1><p>Helpful notes on housekeeping supplies, facility care, hygiene routines and procurement in Nepal.</p></div></section><section className="section shell"><SectionHead eyebrow="Latest notes" title="Useful guidance for everyday facility work" copy="These sample articles are placeholders and can be replaced with approved blog content, product announcements or customer stories."/><div className="blog-grid">{posts.map(([title,copy],index)=><article className="blog-card" key={title}><span className="blog-card-number">0{index+1}</span><span className="eyebrow">Sample article</span><h2>{title}</h2><p>{copy}</p><Link className="text-link" href="/contact">Ask about this topic <ArrowUpRight size={16}/></Link></article>)}</div></section></div>;
+  return <div className="blog-page">
+    <section className="page-hero"><div className="shell page-hero-inner"><span className="eyebrow">Ashutosh Trade journal</span><h1>Insights from Ashutosh Trade</h1><p>Updates and practical ideas on housekeeping supplies, facility care and hygiene in Nepal.</p></div></section>
+    <section className="section shell" aria-label="Articles">
+      {publishedBlogPosts.length ? <div className="blog-grid">{publishedBlogPosts.map(post => <article className="blog-card" key={post.slug}>
+        <Link className="blog-card-image" href={`/blog/${post.slug}`} aria-label={`Read ${post.title}`}><Image src={post.featuredImage} alt={post.featuredImageAlt} fill sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw"/></Link>
+        <div className="blog-card-content"><time dateTime={post.publishedAt}>{formatBlogDate(post.publishedAt)}</time><h2><Link href={`/blog/${post.slug}`}>{post.title}</Link></h2><p>{post.description}</p><Link className="text-link" href={`/blog/${post.slug}`}>Read article <ArrowUpRight size={16}/></Link></div>
+      </article>)}</div> : <div className="blog-empty"><h2>Articles are coming soon</h2><p>We have not published any articles yet. Check back for updates and practical guidance from Ashutosh Trade.</p><Link className="text-link" href="/products">Explore products <ArrowUpRight size={16}/></Link></div>}
+    </section>
+  </div>;
+}
+
+const formatBlogDate = (date: string) => new Intl.DateTimeFormat("en-NP", { year:"numeric", month:"long", day:"numeric", timeZone:"UTC" }).format(new Date(`${date}T00:00:00Z`));
+
+function BlogArticle({post}:{post:BlogPost}) {
+  return <article className="blog-article">
+    <header className="page-hero"><div className="shell blog-article-header"><Link className="text-link" href="/blog">← Back to Blog</Link><span className="eyebrow">Ashutosh Trade journal</span><h1>{post.title}</h1><p className="blog-article-description">{post.description}</p><div className="blog-byline"><span>By {post.author}</span><span aria-hidden="true">·</span><time dateTime={post.publishedAt}>{formatBlogDate(post.publishedAt)}</time></div></div></header>
+    <div className="shell blog-article-layout"><div className="blog-article-image"><Image src={post.featuredImage} alt={post.featuredImageAlt} fill priority sizes="(max-width: 800px) 100vw, 900px"/></div><div className="blog-article-body">{post.body.map((block,index) => block.type === "heading" ? <h2 key={index}>{block.text}</h2> : block.type === "list" ? <ul key={index}>{block.items.map(item=><li key={item}>{item}</li>)}</ul> : <p key={index}>{block.text}</p>)}</div><Link className="text-link" href="/blog">← More articles</Link></div>
+  </article>;
 }
 
 function Home({openConsult}:{openConsult:()=>void}) {

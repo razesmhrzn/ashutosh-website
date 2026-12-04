@@ -30,6 +30,7 @@ node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1
 - Category and product records: `lib/site-data.ts`
 - Shared visitor experience and forms: `components/site-client.tsx`
 - Visual system and responsive rules: `app/globals.css`
+- Blog publishing: [`BLOG.md`](BLOG.md) and `lib/blog.ts`
 - Form storage schema: `db/schema.ts`
 
 Every catalogue product has a unique ID, category, description, image path and alt text, branded/generic classification, optional verified brand/specification/packaging fields and a sample-data flag. Set `sample` to `false` only after the record is verified, and update the visible sample labels if verified inventory is introduced.

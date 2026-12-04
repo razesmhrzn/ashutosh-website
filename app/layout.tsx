@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { siteUrl } from "@/lib/site-url";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ashutosh-trade.fionahd683.chatgpt.site"),
+  metadataBase: new URL(siteUrl),
   title: { default: "Ashutosh Trade | Housekeeping & Facility Supplies in Nepal", template: "%s" },
   description: "Explore housekeeping supplies, facility products, cleaning machinery and related product categories from Ashutosh Trade in Kathmandu, Nepal.",
   icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
