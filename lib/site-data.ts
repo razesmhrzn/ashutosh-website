@@ -44,6 +44,7 @@ export const categories: Category[] = [
 
 const sampleImage = "/assets/ashutosh-trade-supplies.png";
 const make = (id:string,name:string,category:string,description:string,type:ProductType):Product => ({id,name,category,description,type,brandName:null,specifications:null,packaging:null,image:sampleImage,imageAlt:`Illustrative, brand-neutral view representing ${name.toLowerCase()}`,sample:true});
+const makeWithImage = (id:string,name:string,category:string,description:string,type:ProductType,image:string):Product => ({...make(id,name,category,description,type),image,imageAlt:`${name} product image`});
 
 export const products: Product[] = [
   make("CLC-001","Multi-surface floor cleaner","cleaning-laundry-chemicals","Illustrative liquid cleaner category for routine hard-floor care.","Generic option"),
@@ -62,8 +63,21 @@ export const products: Product[] = [
   make("DSS-002","Paper towel dispenser","dispensing-systems","Illustrative paper towel dispensing category for shared facilities.","Branded option"),
   make("HHS-001","Liquid handwash","hand-hygiene-soaps","Illustrative handwash category for washroom and handwashing stations.","Generic option"),
   make("HHS-002","Refill soap supply","hand-hygiene-soaps","Illustrative soap refill category; packaging is confirmed on enquiry.","Branded option"),
-  make("ACF-001","Room air freshener","air-care-fresheners","Illustrative room fragrance category for routine housekeeping use.","Generic option"),
-  make("ACF-002","Odor-control product","air-care-fresheners","Illustrative odor-management supply category.","Branded option"),
+  makeWithImage("ACF-001","Aer Pocket","air-care-fresheners","Pocket air freshener for washroom and room fragrance use.","Branded option","/assets/acf-01.jpg"),
+  makeWithImage("ACF-002","Odonil Air Freshener","air-care-fresheners","Solid air freshener for routine room and washroom use.","Branded option","/assets/acf-02.jpg"),
+  makeWithImage("ACF-003","Aer Refill","air-care-fresheners","Automatic spray refill for compatible fragrance dispensers.","Branded option","/assets/acf-03.jpg"),
+  makeWithImage("ACF-004","Aer Spray","air-care-fresheners","Aerosol room freshener available in multiple fragrances.","Branded option","/assets/acf-04.jpg"),
+  makeWithImage("ACF-005","Aer Matic","air-care-fresheners","Automatic air-freshener dispenser and refill solution.","Branded option","/assets/acf-05.jpg"),
+  makeWithImage("ACF-006","Diffuser Oil","air-care-fresheners","Diffuser oil for scenting guest and shared spaces.","Generic option","/assets/acf-06.jpg"),
+  makeWithImage("ACF-007","Reed Diffuser Oil","air-care-fresheners","Reed diffuser oil for continuous room fragrance.","Generic option","/assets/acf-07.jpg"),
+  makeWithImage("ACF-008","Scent Diffuser","air-care-fresheners","Electric scent diffuser for room and facility fragrance control.","Generic option","/assets/acf-08.jpg"),
+  makeWithImage("ACF-009","Rechargeable Scent Diffuser","air-care-fresheners","Rechargeable diffuser for flexible fragrance placement.","Generic option","/assets/acf-09.jpg"),
+  makeWithImage("ACF-010","Air Purifier","air-care-fresheners","Air purifier category for improving indoor air quality.","Branded option","/assets/acf-10.jpg"),
+  makeWithImage("ACF-011","FreshEx Air Freshener","air-care-fresheners","Liquid air freshener for professional facility use.","Branded option","/assets/acf-11.jpg"),
+  makeWithImage("ACF-012","Ecogenics Air Freshener","air-care-fresheners","Water-based air freshener for room and facility care.","Branded option","/assets/acf-12.jpg"),
+  makeWithImage("ACF-013","FreshEx Spring Dew","air-care-fresheners","Aerosol and synthetic-solvent-free air freshener.","Branded option","/assets/acf-13.jpg"),
+  makeWithImage("ACF-014","Ross Fresh Lavender","air-care-fresheners","Professional lavender air-freshener solution.","Branded option","/assets/acf-14.png"),
+  makeWithImage("ACF-015","Kleen Force AF 205","air-care-fresheners","Premium air-freshener product for commercial environments.","Branded option","/assets/acf-15.png"),
   make("GRA-001","Guest amenity kit","guest-room-amenities","Illustrative grouping of guest toiletries and room essentials.","Generic option"),
   make("GRA-002","Room accessory set","guest-room-amenities","Illustrative room-accessory category for hospitality enquiries.","Branded option"),
   make("LGA-001","Guest towel range","linens-guest-apparel","Illustrative towel category; materials and dimensions are confirmed on enquiry.","Generic option"),
