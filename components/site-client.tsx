@@ -75,7 +75,7 @@ const categoryImages:Record<string,string> = {
     "/assets/hs04.jpg",
     "/assets/hs05.jpg",
     "/assets/hs06.jpg",
-    "/assets/hs07.jpg",
+    "/assets/hs07.png",
     "/assets/hs08.png",
     "/assets/hs09.jpg",
     "/assets/hs10.png",
