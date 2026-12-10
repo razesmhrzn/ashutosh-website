@@ -26,6 +26,7 @@ const navigationCategoryName = (slug:string,name:string) => slug==="linens-guest
 const placeholderCategoryPages:Record<string,{title:string,prefix:string}> = {
   "cleaning-laundry-chemicals":{title:"Cleaning & Laundry Chemicals",prefix:"CLC"},
   "machinery-spare-parts":{title:"Machinery & Spare Parts",prefix:"MSP"},
+  "air-care-fresheners":{title:"Air Care & Fresheners",prefix:"ACF"},
   "dispensing-systems":{title:"Dispensing Systems",prefix:"DS"},
   "pest-control-solutions":{title:"Pest Control Solutions",prefix:"PCS"},
   "cleaning-tools-equipment":{title:"Cleaning Tools, Safety & Utility",prefix:"CTE"},
@@ -42,6 +43,9 @@ const wgbPlaceholders = [
 ] as const;
 const mspPlaceholders = [
   ["MSP-1 VACUUM CLEANER.jpg","VACUUM CLEANER"],["MSP-2 DRY VACUUM CLEANER.jpg","DRY VACUUM CLEANER"],["MSP-3 HIGH PRESSURE WASHER.jpg","HIGH PRESSURE WASHER"],["MSP-4 CARTRIDGE FILTER.png","CARTRIDGE FILTER"],["MSP-5 FILTER DUST BAG.jpg","FILTER DUST BAG"],["MSP-6 HIGH PRESSURE HOSE PIPE.jpg","HIGH PRESSURE HOSE PIPE"],["MSP-7 VACUUM CLEANER.jpg","VACUUM CLEANER"],["MSP-8 ELECTRIC SWEEPER.jpg","ELECTRIC SWEEPER"],["MSP-9 COMPACT HOSE BOX.jpg","COMPACT HOSE BOX"],["MSP-10 DRY VACUUM CLEANER.jpg","DRY VACUUM CLEANER"],["MSP-11 HIGH PRESSURE WASHER.jpg","HIGH PRESSURE WASHER"],["MSP-12 HIGH PRESSURE WASHER.jpg","HIGH PRESSURE WASHER"],["MSP-13 THREADLESS OUTDOOR TAP ADAPTER.jpg","THREADLESS OUTDOOR TAP ADAPTER"],["MSP-14 HOSE COUPLING SET.jpg","HOSE COUPLING SET"],["MSP-15 WATER SUPPLY HOSE SET.jpg","WATER SUPPLY HOSE SET"],["MSP-16 PUSH SWEEPER.jpg","PUSH SWEEPER"],["MSP-17 CARPET & UPHOLSTERY CLEANER.jpeg","CARPET & UPHOLSTERY CLEANER"],["MSP-18 STEAM GENERATOR.jpg","STEAM GENERATOR"],["MSP-19 DRY VACUUM CLEANER.jpg","DRY VACUUM CLEANER"],["MSP-20 AIR BLOWER.jpg","AIR BLOWER"],["MSP-21 CORDLESS HANDHELD VACUUM CLEANER.jpg","CORDLESS HANDHELD VACUUM CLEANER"],["MSP-22 FLEECE FILTER BAG.jpg","FLEECE FILTER BAG"],["MSP-23 UNIVERSAL HOSE CONNECTOR.jpg","UNIVERSAL HOSE CONNECTOR"],["MSP-24 FLOOR NOZZLE.jpg","FLOOR NOZZLE"],["MSP-25 FLOOR CLEANER.jpg","FLOOR CLEANER"],["MSP-26 SINGLE DISC SCRUBBER.jpg","SINGLE DISC SCRUBBER"],["MSP-27 SCRUBBER DRIER.jpg","SCRUBBER DRIER"],["MSP-28 FOAM JET.jpg","FOAM JET"],["MSP-29 RIDE-ON SWEEPER.jpg","RIDE-ON SWEEPER"],["MSP-30 FLOOR SCRUBBER.jpg","FLOOR SCRUBBER"]
+] as const;
+const acfPlaceholders = [
+  ["acf-01.jpg","AER POCKET"],["acf-02.jpg","ODONIL"],["acf-03.jpg","AER REFILL"],["acf-04.jpg","AER SPRAY"],["acf-05.jpg","AER MATIC"],["acf-06.jpg","DIFFUSER OIL"],["acf-07.jpg","REED DIFFUSER OIL"],["acf-08.jpg","SCENT DIFFUSER"],["acf-09.jpg","RECHARGEABLE SCENT DIFFUSER"],["acf-10.jpg","AIR PURIFIER"],["acf-11.jpg","AIR FRESHENER"],["acf-12.jpg","AIR FRESHENER"],["acf-13.jpg","AIR FRESHENER"],["acf-14.png","ROOM FRESHENER"],["acf-15.png","AIR FRESHENER"]
 ] as const;
 const homepageCategoryHeadings:Record<string,[string,string]> = {
   "cleaning-laundry-chemicals":["Cleaning & Laundry Chemicals",""],
@@ -444,7 +448,7 @@ function CategoryPlaceholderGrid({prefix,count=15}:{prefix:string,count?:number}
   const withinImage=(x:number,y:number)=>{const bounds=imageRef.current?.getBoundingClientRect();return !!bounds&&x>=bounds.left&&x<=bounds.right&&y>=bounds.top&&y<=bounds.bottom};
   return <><div className="category-grid cleaning-placeholder-grid">{Array.from({length:count},(_,index)=>{
     const productNumber=index+1;
-    const item=prefix==="CLC"?clcPlaceholders[index]:prefix==="WGB"?wgbPlaceholders[index]:prefix==="MSP"?mspPlaceholders[index]:null;
+    const item=prefix==="CLC"?clcPlaceholders[index]:prefix==="WGB"?wgbPlaceholders[index]:prefix==="MSP"?mspPlaceholders[index]:prefix==="ACF"?acfPlaceholders[index]:null;
     return <article className="category-card" key={productNumber}><div className={`category-media${item?" is-clickable":""}`} onClick={()=>item&&(setSelected([`${prefix.toLowerCase()}/${item[0]}`,item[1]]),setZoomed(false),setPan({x:0,y:0}))} onKeyDown={event=>{if(item&&(event.key==="Enter"||event.key===" ")){event.preventDefault();setSelected([`${prefix.toLowerCase()}/${item[0]}`,item[1]]);setZoomed(false);setPan({x:0,y:0})}}} role={item?"button":undefined} tabIndex={item?0:undefined}>{item?<Image className={`${prefix==="CLC"&&productNumber===2?"clc-image-reduced ":""}${prefix==="CLC"&&productNumber===3?"clc-image-third ":""}${prefix==="CLC"&&(productNumber===16||productNumber===17||productNumber===18)?"clc-image-box-fit ":""}${prefix==="CLC"&&productNumber===25?"clc-image-twentyfifth ":""}${prefix==="CLC"&&productNumber===31?"clc-image-thirtyfirst":""}`} src={`/assets/${prefix.toLowerCase()}/${item[0]}`} fill sizes="(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 25vw" alt={item[1]}/>:<span className="placeholder-sequence">{String(productNumber).padStart(2,"0")}</span>}</div><h3>{item?item[1]:`${prefix}-${productNumber}`}</h3></article>;
   })}</div>{selected&&<Dialog open onOpenChange={open=>{if(!open)resetZoom()}}><DialogContent className="clc-image-dialog" onInteractOutside={resetZoom}>
     <div className={`clc-image-full${zoomed?" is-zoomed":""}${dragging?" is-dragging":""}`}
