@@ -68,7 +68,23 @@ const categoryImages:Record<string,string> = {
   "pest-control-solutions":"/assets/categories/pest-control-solutions.png",
   "waste-bins-garbage-liners":"/assets/categories/waste-bins-garbage-liners.png"
 };
-const heroImages = Array.from({length:15},(_,index)=>`/assets/hs${String(index+1).padStart(2,"0")}.jpg`);
+  const heroImages = [
+    "/assets/hs01.jpg",
+    "/assets/hs02.png",
+    "/assets/hs03.png",
+    "/assets/hs04.jpg",
+    "/assets/hs05.jpg",
+    "/assets/hs06.jpg",
+    "/assets/hs07.jpg",
+    "/assets/hs08.png",
+    "/assets/hs09.jpg",
+    "/assets/hs10.png",
+    "/assets/hs11.jpg",
+    "/assets/hs12.png",
+    "/assets/hs13.jpg",
+    "/assets/hs14.jpg",
+    "/assets/hs15.jpg",
+  ];
 const heroHeadlines = [
   "The right Supplies for a Cleaner, Safer Facility",
   "Supplies that fit the way your Facility works",
