@@ -416,7 +416,7 @@ function CategoryPage({slug,openConsult}:{slug:string,openConsult:()=>void}) {
       </div>
     </section>
     <section className="section shell product-range-section products-page-grid products-index-catalogue simplified-category-page static-category-range tools-category-catalogue" aria-label="Cleaning Tools, Safety & Utility product spaces">
-      <CategoryPlaceholderGrid prefix="CTE" count={15}/>
+      <CategoryPlaceholderGrid prefix="CTE" count={41}/>
     </section>
   </div>;
   if(placeholderPage) return <div className={`products-index-page tools-category-page category-${slug}`}>
