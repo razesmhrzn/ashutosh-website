@@ -63,6 +63,9 @@ const pdPlaceholders = [
 const hhsPlaceholders = [
   ["hhs-01.jpg","HAND WASH"],["hhs-02.jpg","GENTLE CARE - HANDWASH"],["hhs-03.jpg","ROSS AQUA HAND WASH"],["hhs-04.jpg","HAND WASH"],["hhs-05.jpg","BODY WASH"],["hhs-06.jpg","SHAMPOO"],["hhs-07.jpg","BODY WASH"],["hhs-08.jpg","LIQUID SOAP"],["hhs-09.jpg","SHOWER GEL"],["hhs-10.jpg","BODY LOTION"],["hhs-11.jpg","HAND RUB LIQUID - SANITIZER"]
 ] as const;
+const pcsPlaceholders = [
+  ["pcs-01.jpg","INSECT TREATMENT"],["pcs-02.jpg","INSECTICIDE"],["pcs-03.jpg","INSECTICIDE SPRAY BOTTLE"]
+] as const;
 const homepageCategoryHeadings:Record<string,[string,string]> = {
   "cleaning-laundry-chemicals":["Cleaning & Laundry Chemicals",""],
   "cleaning-tools-equipment":["Cleaning Tools, Safety & Utility",""],
@@ -442,7 +445,7 @@ function CategoryPage({slug,openConsult}:{slug:string,openConsult:()=>void}) {
         <div className="products-index-hero-art" aria-hidden="true"><span className="clc-orbit clc-orbit-one"/><span className="clc-orbit clc-orbit-two"/><span className="products-index-icon"><Icon name={category.icon}/></span><span className="products-index-dot products-index-dot-one"/><span className="products-index-dot products-index-dot-two"/><span className="products-index-dot products-index-dot-three"/></div>
       </div>
     </section>
-    <section className="section shell product-range-section products-page-grid products-index-catalogue simplified-category-page static-category-range tools-category-catalogue" aria-label={`${placeholderPage.title} product spaces`}><CategoryPlaceholderGrid prefix={placeholderPage.prefix} count={placeholderPage.prefix==="CLC"?47:placeholderPage.prefix==="MSP"?30:placeholderPage.prefix==="DS"?9:placeholderPage.prefix==="PD"?21:placeholderPage.prefix==="HHS"?11:15}/></section>
+    <section className="section shell product-range-section products-page-grid products-index-catalogue simplified-category-page static-category-range tools-category-catalogue" aria-label={`${placeholderPage.title} product spaces`}><CategoryPlaceholderGrid prefix={placeholderPage.prefix} count={placeholderPage.prefix==="CLC"?47:placeholderPage.prefix==="MSP"?30:placeholderPage.prefix==="DS"?9:placeholderPage.prefix==="PD"?21:placeholderPage.prefix==="HHS"?11:placeholderPage.prefix==="PCS"?3:15}/></section>
   </div>;
   const items=products.filter(p=>p.category===slug && (type==="all"||p.type===type));
   return <><section className="page-hero"><div className="shell"><nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/products">Products</Link><span>/</span><span aria-current="page">{category.shortName}</span></nav><div className="page-hero-grid"><div><span className="eyebrow">Product category</span><h1>{category.name}</h1><p>{category.intro}</p><div className="hero-actions"><Link className="button primary" href={`/contact?type=quote&category=${category.slug}`}>Ask About This Category</Link></div></div><span className="large-icon"><Icon name={category.icon} size={50}/></span></div></div></section>
@@ -464,7 +467,7 @@ function CategoryPlaceholderGrid({prefix,count=15}:{prefix:string,count?:number}
   const withinImage=(x:number,y:number)=>{const bounds=imageRef.current?.getBoundingClientRect();return !!bounds&&x>=bounds.left&&x<=bounds.right&&y>=bounds.top&&y<=bounds.bottom};
   return <><div className="category-grid cleaning-placeholder-grid">{Array.from({length:count},(_,index)=>{
     const productNumber=index+1;
-    const item=prefix==="CLC"?clcPlaceholders[index]:prefix==="WGB"?wgbPlaceholders[index]:prefix==="MSP"?mspPlaceholders[index]:prefix==="ACF"?acfPlaceholders[index]:prefix==="CTE"?ctePlaceholders[index]:prefix==="DS"?dsPlaceholders[index]:prefix==="PD"?pdPlaceholders[index]:prefix==="HHS"?hhsPlaceholders[index]:null;
+    const item=prefix==="CLC"?clcPlaceholders[index]:prefix==="WGB"?wgbPlaceholders[index]:prefix==="MSP"?mspPlaceholders[index]:prefix==="ACF"?acfPlaceholders[index]:prefix==="CTE"?ctePlaceholders[index]:prefix==="DS"?dsPlaceholders[index]:prefix==="PD"?pdPlaceholders[index]:prefix==="HHS"?hhsPlaceholders[index]:prefix==="PCS"?pcsPlaceholders[index]:null;
     const assetPath=prefix==="ACF"?`/assets/${item?.[0]??""}`:`/assets/${prefix.toLowerCase()}/${item?.[0]??""}`;
     return <article className="category-card" key={productNumber}><div className={`category-media${item?" is-clickable":""}`} onClick={()=>item&&(setSelected([assetPath.replace("/assets/",""),item[1]]),setZoomed(false),setPan({x:0,y:0}))} onKeyDown={event=>{if(item&&(event.key==="Enter"||event.key===" ")){event.preventDefault();setSelected([assetPath.replace("/assets/",""),item[1]]);setZoomed(false);setPan({x:0,y:0})}}} role={item?"button":undefined} tabIndex={item?0:undefined}>{item?<Image className={`${prefix==="CLC"&&productNumber===2?"clc-image-reduced ":""}${prefix==="CLC"&&productNumber===3?"clc-image-third ":""}${prefix==="CLC"&&(productNumber===16||productNumber===17||productNumber===18)?"clc-image-box-fit ":""}${prefix==="CLC"&&productNumber===25?"clc-image-twentyfifth ":""}${prefix==="CLC"&&productNumber===31?"clc-image-thirtyfirst":""}`} src={assetPath} fill sizes="(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 25vw" alt={item[1]}/>:<span className="placeholder-sequence">{String(productNumber).padStart(2,"0")}</span>}</div><h3>{item?item[1]:`${prefix}-${productNumber}`}</h3></article>;
   })}</div>{selected&&<Dialog open onOpenChange={open=>{if(!open)resetZoom()}}><DialogContent className="clc-image-dialog" onInteractOutside={resetZoom}>
