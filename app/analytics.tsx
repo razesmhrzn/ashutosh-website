@@ -1,0 +1,47 @@
+"use client";
+
+import Script from "next/script";
+import { usePathname, useSearchParams } from "next/navigation";
+import { useEffect } from "react";
+
+const measurementId = "G-ME302ZCWY2";
+
+declare global {
+  interface Window {
+    dataLayer: unknown[];
+    gtag?: (...args: unknown[]) => void;
+  }
+}
+
+export default function Analytics() {
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.gtag) return;
+    const query = searchParams.toString();
+    const pagePath = `${pathname}${query ? `?${query}` : ""}`;
+    window.gtag("config", measurementId, {
+      page_path: pagePath,
+      send_page_view: false,
+    });
+    window.gtag("event", "page_view", { page_path: pagePath });
+  }, [pathname, searchParams]);
+
+  return (
+    <>
+      <Script
+        src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}
+        strategy="afterInteractive"
+      />
+      <Script id="ga4-consent-and-config" strategy="afterInteractive">
+        {`window.dataLayer = window.dataLayer || [];
+function gtag(){window.dataLayer.push(arguments);}
+window.gtag = gtag;
+gtag('js', new Date());
+gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 });
+gtag('config', '${measurementId}', { send_page_view: false });`}
+      </Script>
+    </>
+  );
+}
