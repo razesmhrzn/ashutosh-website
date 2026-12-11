@@ -66,6 +66,9 @@ const hhsPlaceholders = [
 const pcsPlaceholders = [
   ["pcs-01.jpg","INSECT TREATMENT"],["pcs-02.jpg","INSECTICIDE"],["pcs-03.jpg","INSECTICIDE SPRAY BOTTLE"]
 ] as const;
+const ragaPlaceholders = [
+  ["raga-01.jpg","SHAMPOO"],["raga-02.jpg","BATH GEL"],["raga-03.jpg","CONDITIONER"],["raga-04.jpg","BODY LOTION"],["raga-05.jpg","ROUND SOAP"],["raga-06.jpg","SHOWER CAP"],["raga-07.jpg","VANITY KIT"],["raga-08.jpg","TOOTH BRUSH KIT"],["raga-09.jpg","SHAVING KIT"],["raga-10.jpg","DISPOSABLE SLIPPER"],["raga-11.jpg","DOUBLE LINING TOWEL"],["raga-12.jpg","BATH ROB"],["raga-13.jpg","APRON"],["raga-14.jpg","AUTOMATIC SHOE COVER"],["raga-15.jpg","AUTOMATIC SHOE SHINER"]
+] as const;
 const homepageCategoryHeadings:Record<string,[string,string]> = {
   "cleaning-laundry-chemicals":["Cleaning & Laundry Chemicals",""],
   "cleaning-tools-equipment":["Cleaning Tools, Safety & Utility",""],
@@ -467,7 +470,7 @@ function CategoryPlaceholderGrid({prefix,count=15}:{prefix:string,count?:number}
   const withinImage=(x:number,y:number)=>{const bounds=imageRef.current?.getBoundingClientRect();return !!bounds&&x>=bounds.left&&x<=bounds.right&&y>=bounds.top&&y<=bounds.bottom};
   return <><div className="category-grid cleaning-placeholder-grid">{Array.from({length:count},(_,index)=>{
     const productNumber=index+1;
-    const item=prefix==="CLC"?clcPlaceholders[index]:prefix==="WGB"?wgbPlaceholders[index]:prefix==="MSP"?mspPlaceholders[index]:prefix==="ACF"?acfPlaceholders[index]:prefix==="CTE"?ctePlaceholders[index]:prefix==="DS"?dsPlaceholders[index]:prefix==="PD"?pdPlaceholders[index]:prefix==="HHS"?hhsPlaceholders[index]:prefix==="PCS"?pcsPlaceholders[index]:null;
+    const item=prefix==="CLC"?clcPlaceholders[index]:prefix==="WGB"?wgbPlaceholders[index]:prefix==="MSP"?mspPlaceholders[index]:prefix==="ACF"?acfPlaceholders[index]:prefix==="CTE"?ctePlaceholders[index]:prefix==="DS"?dsPlaceholders[index]:prefix==="PD"?pdPlaceholders[index]:prefix==="HHS"?hhsPlaceholders[index]:prefix==="PCS"?pcsPlaceholders[index]:prefix==="RAGA"?ragaPlaceholders[index]:null;
     const assetPath=prefix==="ACF"?`/assets/${item?.[0]??""}`:`/assets/${prefix.toLowerCase()}/${item?.[0]??""}`;
     return <article className="category-card" key={productNumber}><div className={`category-media${item?" is-clickable":""}`} onClick={()=>item&&(setSelected([assetPath.replace("/assets/",""),item[1]]),setZoomed(false),setPan({x:0,y:0}))} onKeyDown={event=>{if(item&&(event.key==="Enter"||event.key===" ")){event.preventDefault();setSelected([assetPath.replace("/assets/",""),item[1]]);setZoomed(false);setPan({x:0,y:0})}}} role={item?"button":undefined} tabIndex={item?0:undefined}>{item?<Image className={`${prefix==="CLC"&&productNumber===2?"clc-image-reduced ":""}${prefix==="CLC"&&productNumber===3?"clc-image-third ":""}${prefix==="CLC"&&(productNumber===16||productNumber===17||productNumber===18)?"clc-image-box-fit ":""}${prefix==="CLC"&&productNumber===25?"clc-image-twentyfifth ":""}${prefix==="CLC"&&productNumber===31?"clc-image-thirtyfirst":""}`} src={assetPath} fill sizes="(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 25vw" alt={item[1]}/>:<span className="placeholder-sequence">{String(productNumber).padStart(2,"0")}</span>}</div><h3>{item?item[1]:`${prefix}-${productNumber}`}</h3></article>;
   })}</div>{selected&&<Dialog open onOpenChange={open=>{if(!open)resetZoom()}}><DialogContent className="clc-image-dialog" onInteractOutside={resetZoom}>
