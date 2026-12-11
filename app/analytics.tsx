@@ -2,7 +2,7 @@
 
 import Script from "next/script";
 import { usePathname, useSearchParams } from "next/navigation";
-import { useEffect } from "react";
+import { Suspense, useEffect } from "react";
 
 const measurementId = "G-ME302ZCWY2";
 
@@ -13,7 +13,7 @@ declare global {
   }
 }
 
-export default function Analytics() {
+function AnalyticsPageView() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
@@ -28,8 +28,13 @@ export default function Analytics() {
     window.gtag("event", "page_view", { page_path: pagePath });
   }, [pathname, searchParams]);
 
+  return null;
+}
+
+export default function Analytics() {
   return (
     <>
+      <Suspense fallback={null}><AnalyticsPageView /></Suspense>
       <Script
         src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}
         strategy="beforeInteractive"
