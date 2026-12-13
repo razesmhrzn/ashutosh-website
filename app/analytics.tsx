@@ -2,7 +2,7 @@
 
 import Script from "next/script";
 import { usePathname, useSearchParams } from "next/navigation";
-import { Suspense, useEffect } from "react";
+import { Suspense, useEffect, useRef } from "react";
 
 const measurementId = "G-ME302ZCWY2";
 
@@ -16,16 +16,19 @@ declare global {
 function AnalyticsPageView() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const lastPagePath = useRef<string | null>(null);
 
   useEffect(() => {
     if (typeof window === "undefined" || !window.gtag) return;
     const query = searchParams.toString();
     const pagePath = `${pathname}${query ? `?${query}` : ""}`;
-    window.gtag("config", measurementId, {
+    if (lastPagePath.current === pagePath) return;
+    lastPagePath.current = pagePath;
+    window.gtag("event", "page_view", {
       page_path: pagePath,
-      send_page_view: false,
+      page_location: window.location.href,
+      page_title: document.title,
     });
-    window.gtag("event", "page_view", { page_path: pagePath });
   }, [pathname, searchParams]);
 
   return null;
@@ -37,9 +40,9 @@ export default function Analytics() {
       <Suspense fallback={null}><AnalyticsPageView /></Suspense>
       <Script
         src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}
-        strategy="beforeInteractive"
+        strategy="afterInteractive"
       />
-      <Script id="ga4-consent-and-config" strategy="beforeInteractive">
+      <Script id="ga4-consent-and-config" strategy="afterInteractive">
         {`window.dataLayer = window.dataLayer || [];
 function gtag(){window.dataLayer.push(arguments);}
 window.gtag = gtag;
