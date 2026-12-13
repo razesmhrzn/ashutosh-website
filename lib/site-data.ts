@@ -94,7 +94,7 @@ export const productById = Object.fromEntries(products.map(product => [product.i
 export const mainRoutes = ["/", "/about-us", "/about", "/products", "/blog", "/contact"];
 
 export function routeMeta(pathname:string) {
-  if (pathname === "/") return { title:"Ashutosh Trade | Housekeeping & Facility Supplies in Nepal", description:"Explore housekeeping supplies, facility products, cleaning machinery and related product categories from Ashutosh Trade in Kathmandu, Nepal." };
+  if (pathname === "/") return { title:"Housekeeping Supplier in Kathmandu | Ashutosh Trade", description:"Ashutosh Trade supplies housekeeping and cleaning chemicals, tools and machinery to offices, hotels, schools, hospitals and facilities across Kathmandu Valley." };
   if (pathname === "/about-us" || pathname === "/about") return { title:"About Ashutosh Trade | Facility Supplies in Nepal", description:"Learn how Ashutosh Trade helps organizations compare branded and generic housekeeping, facility and cleaning-supply options." };
   if (pathname === "/products") return { title:"Product Categories | Ashutosh Trade", description:"Explore ten housekeeping, facility, hygiene, machinery and hospitality supply categories." };
   if (pathname === "/blog") return { title:"Blog | Ashutosh Trade", description:"Read updates and practical articles from Ashutosh Trade about facility, housekeeping and hygiene supplies in Nepal." };
