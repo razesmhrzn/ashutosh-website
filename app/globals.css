@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,400;1,700&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "../vendor/shadcn-tailwind-4.13.0.css";
@@ -25,7 +24,7 @@
   --ring:#0e8278; --radius:.75rem; --sidebar:#fff; --sidebar-foreground:#102033; --sidebar-primary:#0c2744;
   --sidebar-primary-foreground:#fff; --sidebar-accent:#eaf4f3; --sidebar-accent-foreground:#0c2744;
   --sidebar-border:#d8e2e7; --sidebar-ring:#0e8278; --sunny:#f6c453; --coral:#f27662; --sky:#78c7e6;
-  --site-font:"Lato", "Segoe UI", Arial, sans-serif;
+  --site-font:"Segoe UI", Arial, sans-serif;
   --display-font:"Playfair Display", Georgia, serif;
 }
 @theme inline {
