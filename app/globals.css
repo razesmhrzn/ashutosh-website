@@ -964,5 +964,5 @@ main{background:transparent}.site-header,.mega-menu{background:rgb(255 255 255/.
   .products-index-page.tools-category-page .cleaning-placeholder-grid .category-card h3{font-size:1.267875rem}
 }
 
- .blog-article h1,.blog-article h2,.blog-article h3{font-family:"Lato",var(--site-font),sans-serif;font-style:normal;font-weight:600;letter-spacing:-.05em}
+ .blog-page h1,.blog-page h2,.blog-page h3,.blog-article h1,.blog-article h2,.blog-article h3{font-family:"Lato",var(--site-font),sans-serif;font-style:normal;font-weight:600;letter-spacing:-.05em}
  .blog-article-body h3{font-size:clamp(1.18rem,2vw,1.4rem);line-height:1.35;color:#234b43;margin:30px 0 10px}
