@@ -958,3 +958,4 @@ main{background:transparent}.site-header,.mega-menu{background:rgb(255 255 255/.
   .products-index-page.tools-category-page .cleaning-placeholder-grid .category-card h3{font-size:1.267875rem}
 }
 
+ .blog-article-body h3{font-size:clamp(1.18rem,2vw,1.4rem);line-height:1.35;color:#234b43;margin:30px 0 10px}
