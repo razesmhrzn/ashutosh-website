@@ -453,7 +453,7 @@ main{background:transparent}.site-header,.mega-menu{background:rgb(255 255 255/.
 .hero-slide.active img{animation:hero-ken-burns 3s linear both}
 .hero-shade{z-index:2;background:linear-gradient(90deg,rgb(5 21 35/.7),rgb(5 21 35/.28) 55%,rgb(5 21 35/.48))}
 .hero-overlay{position:relative;z-index:3;display:flex;min-height:clamp(560px,72vh,760px);flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.hero-overlay h1{max-width:1000px;margin:0;color:#fff;font-family:var(--site-font);font-size:clamp(2.5rem,5vw,5rem);font-style:normal;font-weight:600;letter-spacing:-.02em;line-height:1.05;animation:hero-copy-in .65s ease both}
+.hero-overlay h1{max-width:1000px;margin:0;color:#fff;font-family:"Lato",var(--site-font),sans-serif;font-size:clamp(2.5rem,5vw,5rem);font-style:normal;font-weight:600;letter-spacing:-.05em;line-height:1.05;animation:hero-copy-in .65s ease both}
 .hero-overlay>p{max-width:780px;margin:24px auto 0;color:#fff;font-size:1.15rem}
 .hero-enquire{margin-top:28px;border:1px solid #fff;background:#fff;color:#2d795b}
 .hero-enquire:hover{border-color:#2d795b;background:#2d795b;color:#fff}
