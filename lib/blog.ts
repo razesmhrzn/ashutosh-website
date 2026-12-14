@@ -2,7 +2,8 @@
 export type BlogBlock =
   | { type: "paragraph"; text: string }
   | { type: "heading"; text: string }
-  | { type: "list"; items: string[] };
+  | { type: "list"; items: string[] }
+  | { type: "link"; href: string; label: string };
 
 export type BlogPost = {
   slug: string;
@@ -26,11 +27,14 @@ export const blogPosts: BlogPost[] = [
     featuredImageAlt: "Cleaning and laundry chemicals for facility housekeeping",
     publishedAt: "2026-12-14",
     author: "Mamata Malla",
-    seoTitle: "Cleaning Supplies in Kathmandu | Ashutosh Trade",
+    seoTitle: "Cleaning Supplies in Kathmandu | Ashutosh Trade Nepal",
     metaDescription: "Learn how to choose cleaning chemicals, tools and machinery for offices, hotels, schools, hospitals and other facilities in Kathmandu Valley.",
     body: [
       { type: "paragraph", text: "Keeping a workplace or public facility clean requires more than a few basic products. Offices, commercial buildings, hotels, schools, hospitals and clinics need the right combination of cleaning chemicals, tools and machinery for different surfaces, spaces and cleaning routines." },
       { type: "paragraph", text: "If you are searching for cleaning supplies in Kathmandu, Ashutosh Trade can help you explore practical options for everyday housekeeping and facility-maintenance requirements." },
+      { type: "link", href: "/products/cleaning-laundry-chemicals", label: "Explore cleaning and laundry chemicals" },
+      { type: "link", href: "/products/cleaning-tools-equipment", label: "Browse cleaning tools and safety supplies" },
+      { type: "link", href: "/products/machinery-spare-parts", label: "View cleaning machinery and spare parts" },
       { type: "heading", text: "Choosing the Right Cleaning Supplies" },
       { type: "paragraph", text: "Every facility has different cleaning needs. A small office may require daily surface cleaning and washroom supplies, while a hotel or hospital may need structured cleaning equipment for bedrooms, corridors, washrooms and high-traffic areas." },
       { type: "paragraph", text: "Before purchasing, consider:" },
@@ -99,6 +103,7 @@ export const blogPosts: BlogPost[] = [
       { type: "heading", text: "Find Cleaning Supplies in Kathmandu" },
       { type: "paragraph", text: "Ashutosh Trade supplies cleaning chemicals, cleaning tools and cleaning machinery for offices, commercial buildings, hotels, schools, colleges, hospitals, clinics and other facilities in the Kathmandu Valley." },
       { type: "paragraph", text: "Contact Ashutosh Trade to discuss your cleaning requirements and explore suitable housekeeping and facility-supply options for your organization." },
+      { type: "link", href: "/contact", label: "Contact Ashutosh Trade about your requirements" },
     ],
   },
 ];
