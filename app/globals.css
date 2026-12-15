@@ -1093,28 +1093,7 @@ main{background:transparent}.site-header,.mega-menu{background:rgb(255 255 255/.
 
 .blog-card-actions {
   margin-top: 14px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--blog-card-border);
 }
-
-.blog-card-counts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 15px;
-  align-items: center;
-  margin-top: 14px;
-  color: #333;
-  font-size: .75rem;
-}
-
-.blog-card-likes {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  margin-inline-start: auto;
-}
-
-.blog-card-likes svg { color: #dc2748; }
 
 .blog-card-actions .text-link {
   align-self: start;

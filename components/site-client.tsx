@@ -333,16 +333,6 @@ function Blog() {
           <div className="blog-card-actions">
             <Link className="text-link" href={`/blog/${post.slug}`}>Read Article <ArrowUpRight size={16} aria-hidden="true"/></Link>
           </div>
-          {post.listingCounts && (
-            <div className="blog-card-counts">
-              <span>{post.listingCounts.views} views</span>
-              <span>{post.listingCounts.comments} comments</span>
-              <span className="blog-card-likes">
-                <span className="sr-only">Likes: </span>{post.listingCounts.likes}
-                <Heart size={16} aria-hidden="true"/>
-              </span>
-            </div>
-          )}
         </div>
       </article>)}</div> : <div className="blog-empty"><h2>Articles are coming soon</h2><p>We have not published any articles yet. Check back for updates and practical guidance from Ashutosh Trade.</p><Link className="text-link" href="/products">Explore products <ArrowUpRight size={16}/></Link></div>}
     </section>

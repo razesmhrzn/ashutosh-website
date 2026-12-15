@@ -9,7 +9,6 @@ export type BlogPost = {
   slug: string;
   title: string;
   listingTitle?: string;
-  listingCounts?: { views: number; comments: number; likes: number };
   description: string;
   featuredImage: string;
   featuredImageAlt: string;
@@ -25,7 +24,6 @@ export const blogPosts: BlogPost[] = [
     slug: "cleaning-supplies-in-kathmandu",
     title: "Cleaning Supplies in Kathmandu for Offices, Hotels, Schools and Healthcare Facilities",
     listingTitle: "Cleaning Supplies in Kathmandu",
-    listingCounts: { views: 0, comments: 0, likes: 5 },
     description: "A practical guide to choosing cleaning chemicals, tools and machinery for offices, commercial buildings, hospitality, education and healthcare facilities.",
     featuredImage: "/assets/article-cleaning-supplies-kathmandu.jpg",
     featuredImageAlt: "Cleaning tools, machinery, chemicals, waste bins and housekeeping supplies",
