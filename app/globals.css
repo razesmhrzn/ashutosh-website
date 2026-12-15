@@ -988,11 +988,20 @@ main{background:transparent}.site-header,.mega-menu{background:rgb(255 255 255/.
 .blog-page {
   background: #fff;
   font-family: "Lato", var(--site-font), sans-serif;
+  font-weight: 300;
+}
+
+.blog-listing-header .desktop-nav > a,
+.blog-listing-header .desktop-nav .nav-combo > a,
+.blog-listing-header .mobile-nav a,
+.blog-listing-header .mobile-nav summary {
+  font-family: "Lato", var(--site-font), sans-serif;
+  font-weight: 300;
 }
 
 .blog-page-hero {
   align-items: start;
-  padding: 146px 0 40px;
+  padding: 145px 0 40px;
   border: 0;
 }
 
@@ -1002,7 +1011,10 @@ main{background:transparent}.site-header,.mega-menu{background:rgb(255 255 255/.
   font-weight: 300;
   line-height: 1.42;
   letter-spacing: .28em;
-  text-wrap: balance;
+}
+
+@media (min-width: 900px) {
+  .blog-page-hero .page-hero-inner p > span { display: block; }
 }
 
 .blog-page-hero p strong {
@@ -1035,9 +1047,15 @@ main{background:transparent}.site-header,.mega-menu{background:rgb(255 255 255/.
 }
 
 .blog-card-meta time {
-  display: block;
   color: inherit;
   font-size: inherit;
+}
+
+.blog-card-date {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 9px;
 }
 
 .blog-card-avatar {
@@ -1067,6 +1085,11 @@ main{background:transparent}.site-header,.mega-menu{background:rgb(255 255 255/.
   line-height: 1.6;
 }
 
+.blog-page .blog-empty h2,
+.blog-page .blog-empty .text-link {
+  font-weight: 300;
+}
+
 .blog-card-actions {
   margin-top: 14px;
   padding-bottom: 18px;
@@ -1074,6 +1097,7 @@ main{background:transparent}.site-header,.mega-menu{background:rgb(255 255 255/.
 }
 
 .blog-card-actions .text-link {
+  align-self: start;
   font-size: 1.125rem;
   font-weight: 400;
   letter-spacing: .08em;

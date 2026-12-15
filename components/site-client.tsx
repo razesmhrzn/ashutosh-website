@@ -274,7 +274,7 @@ function Header({pathname,openConsult}:{pathname:string,openConsult:()=>void}) {
   },[]);
   return <>
     <a className="skip-link" href="#main-content">Skip to main content</a>
-    <header className="site-header">
+    <header className={pathname === "/blog" ? "site-header blog-listing-header" : "site-header"}>
       <Link className="brand logo-brand" href="/" aria-label="Ashutosh Trade home"><Image src="/assets/ashutosh-trade-logo.png" width={652} height={179} priority alt="Ashutosh Trade"/></Link>
       <nav className="desktop-nav" aria-label="Main navigation">
         <Link href="/" aria-current={pathname==="/"?"page":undefined} onClick={resetPageScroll}>HOME</Link>
@@ -304,7 +304,11 @@ function Blog() {
       <div className="blog-page-hero-shade"/>
       <div className="shell page-hero-inner">
         <h1 className="sr-only">Insights from Ashutosh Trade</h1>
-        <p><strong>Updates</strong> and <strong>practical ideas</strong> on housekeeping supplies, facility care and hygiene in Nepal.</p>
+        <p>
+          <span><strong>Updates</strong> and <strong>practical ideas</strong> on</span>{" "}
+          <span>housekeeping supplies, facility</span>{" "}
+          <span>care and hygiene in Nepal</span>
+        </p>
       </div>
     </section>
     <section className="section shell blog-listing" aria-label="Articles">
@@ -317,7 +321,11 @@ function Blog() {
             <span className="blog-card-avatar" aria-hidden="true"><UserRound size={19}/></span>
             <div>
               <span>{post.author}</span>
-              <time dateTime={post.publishedAt}>{formatBlogCardDate(post.publishedAt)}</time>
+              <div className="blog-card-date">
+                <time dateTime={post.publishedAt}>{formatBlogCardDate(post.publishedAt)}</time>
+                <span aria-hidden="true">·</span>
+                <span>{estimateBlogReadTime(post)} min read</span>
+              </div>
             </div>
           </div>
           <h2><Link href={`/blog/${post.slug}`}>{post.listingTitle ?? post.title}</Link></h2>
@@ -335,6 +343,15 @@ const formatBlogDate = (date: string) => new Intl.DateTimeFormat("en-NP", { year
 const formatBlogCardDate = (date: string) => new Intl.DateTimeFormat("en-US", {
   year: "numeric", month: "short", day: "numeric", timeZone: "UTC",
 }).format(new Date(`${date}T00:00:00Z`));
+
+function estimateBlogReadTime(post: BlogPost) {
+  const text = post.body.map(block => {
+    if (block.type === "list") return block.items.join(" ");
+    if (block.type === "link") return block.label;
+    return block.text;
+  }).join(" ").trim();
+  return Math.max(1, Math.ceil(text.split(/\s+/).length / 225));
+}
 
 function BlogArticle({post}:{post:BlogPost}) {
   return <article className="blog-article">
