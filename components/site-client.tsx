@@ -299,7 +299,7 @@ function Header({pathname,openConsult}:{pathname:string,openConsult:()=>void}) {
 
 function Blog() {
   return <div className="blog-page">
-    <section className="page-hero blog-page-hero"><Image className="blog-page-hero-image" src="/assets/blog-hero-cleaning-supervisor.png" alt="" fill priority sizes="100vw"/><div className="blog-page-hero-shade"/><div className="shell page-hero-inner"><span className="eyebrow">Ashutosh Trade journal</span><h1>Insights from Ashutosh Trade</h1><p>Updates and practical ideas on housekeeping supplies, facility care and hygiene in Nepal.</p></div></section>
+    <section className="page-hero blog-page-hero"><Image className="blog-page-hero-image" src="/assets/blog-hero-cleaning-supervisor.png" alt="" fill priority sizes="100vw"/><div className="blog-page-hero-shade"/><div className="shell page-hero-inner"><span className="eyebrow">Ashutosh Trade journal</span><h1>The right Supplies for a Cleaner, Safer Facility</h1><p>Updates and practical ideas on housekeeping supplies, facility care and hygiene in Nepal.</p></div></section>
     <section className="section shell" aria-label="Articles">
       {publishedBlogPosts.length ? <div className="blog-grid">{publishedBlogPosts.map(post => <article className="blog-card" key={post.slug}>
         <Link className="blog-card-image" href={`/blog/${post.slug}`} aria-label={`Read ${post.title}`}><Image src={post.featuredImage} alt={post.featuredImageAlt} fill sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw"/></Link>
@@ -313,7 +313,7 @@ const formatBlogDate = (date: string) => new Intl.DateTimeFormat("en-NP", { year
 
 function BlogArticle({post}:{post:BlogPost}) {
   return <article className="blog-article">
-    <header className="page-hero"><div className="shell blog-article-header"><Link className="text-link" href="/blog">← Back to Blog</Link><span className="eyebrow">Ashutosh Trade journal</span><h1>{post.title}</h1><p className="blog-article-description">{post.description}</p><div className="blog-byline"><span>By {post.author}</span><span aria-hidden="true">·</span><time dateTime={post.publishedAt}>{formatBlogDate(post.publishedAt)}</time></div></div></header>
+    <header className="page-hero"><div className="shell blog-article-header"><span className="eyebrow">Cleaning Supplies in Kathmandu</span><h1>The right Supplies for a Cleaner, Safer Facility</h1><p className="blog-article-description">{post.description}</p><div className="blog-byline"><span>By {post.author}</span><span aria-hidden="true">·</span><time dateTime={post.publishedAt}>{formatBlogDate(post.publishedAt)}</time></div></div></header>
     <div className="shell blog-article-layout"><div className="blog-article-image"><Image src={post.featuredImage} alt={post.featuredImageAlt} fill priority sizes="(max-width: 800px) 100vw, 900px"/></div><div className="blog-article-body">{post.body.map((block,index) => block.type === "heading" ? (block.level === 3 ? <h3 key={index}>{block.text}</h3> : <h2 key={index}>{block.text}</h2>) : block.type === "list" ? <ul key={index}>{block.items.map(item=><li key={item}>{item}</li>)}</ul> : block.type === "link" ? <p key={index}><Link className="text-link" href={block.href}>{block.label} <ArrowUpRight size={16}/></Link></p> : <p key={index}>{block.text}</p>)}</div><Link className="text-link" href="/blog">← More articles</Link></div>
   </article>;
 }
