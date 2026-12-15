@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import {
-  ArrowUpRight, BedDouble, BrushCleaning, Building2, Check, ChevronDown, ClipboardList, Clock,
+  ArrowUpLeft, ArrowUpRight, BedDouble, BrushCleaning, Building2, Check, ChevronDown, ClipboardList, Clock,
   Cog, FlaskConical, Hand, Heart, HeartPulse, Hotel, Menu, MessageSquareText, PanelTop, RotateCcw,
   School, Search, ShieldCheck, Shirt, Sparkles, ScrollText, Send, SlidersHorizontal,
   Wind, BriefcaseBusiness, PackageSearch, MapPin, Box, Trash2, CheckCircle2, AlertCircle, Mail, Phone, UserRound
@@ -355,7 +355,7 @@ function estimateBlogReadTime(post: BlogPost) {
 function BlogArticle({post}:{post:BlogPost}) {
   return <div className="journal-page">
     <div className="journal-column">
-      <Link className="journal-back" href="/blog"><ArrowUpRight size={16} aria-hidden="true"/> Back to BLOG</Link>
+      <Link className="journal-back" href="/blog"><ArrowUpLeft size={16} aria-hidden="true"/> Back to BLOG</Link>
       <article className="journal-paper">
         <header>
           <div className="journal-byline">
@@ -386,7 +386,7 @@ function BlogArticle({post}:{post:BlogPost}) {
             }
           })}
         </div>
-        <Link className="journal-more" href="/blog"><ArrowUpRight size={16} aria-hidden="true"/> more Articles</Link>
+        <Link className="journal-more" href="/blog"><ArrowUpLeft size={16} aria-hidden="true"/> more Articles</Link>
       </article>
     </div>
   </div>;
