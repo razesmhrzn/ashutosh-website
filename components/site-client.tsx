@@ -7,7 +7,7 @@ import {
   ArrowUpRight, BedDouble, BrushCleaning, Building2, Check, ChevronDown, ClipboardList, Clock,
   Cog, FlaskConical, Hand, HeartPulse, Hotel, Menu, MessageSquareText, PanelTop, RotateCcw,
   School, Search, ShieldCheck, Shirt, Sparkles, ScrollText, Send, SlidersHorizontal,
-  Wind, BriefcaseBusiness, PackageSearch, MapPin, Box, Trash2, CheckCircle2, AlertCircle, Mail, Phone
+  Wind, BriefcaseBusiness, PackageSearch, MapPin, Box, Trash2, CheckCircle2, AlertCircle, Mail, Phone, UserRound
 } from "lucide-react";
 import { categories, categoryBySlug, consultationMessage, productById, products, type Product } from "@/lib/site-data";
 import { business } from "@/lib/business-config";
@@ -299,17 +299,42 @@ function Header({pathname,openConsult}:{pathname:string,openConsult:()=>void}) {
 
 function Blog() {
   return <div className="blog-page">
-    <section className="page-hero blog-page-hero"><Image className="blog-page-hero-image" src="/assets/blog-page-base.png" alt="" fill priority sizes="100vw"/><div className="blog-page-hero-shade"/><div className="shell page-hero-inner"><h1 className="sr-only">Insights from Ashutosh Trade</h1><p>Updates and practical ideas on housekeeping supplies, facility care and hygiene in Nepal.</p></div></section>
-    <section className="section shell" aria-label="Articles">
+    <section className="page-hero blog-page-hero">
+      <Image className="blog-page-hero-image" src="/assets/blog-page-base.png" alt="" fill priority sizes="100vw"/>
+      <div className="blog-page-hero-shade"/>
+      <div className="shell page-hero-inner">
+        <h1 className="sr-only">Insights from Ashutosh Trade</h1>
+        <p><strong>Updates</strong> and <strong>practical ideas</strong> on housekeeping supplies, facility care and hygiene in Nepal.</p>
+      </div>
+    </section>
+    <section className="section shell blog-listing" aria-label="Articles">
       {publishedBlogPosts.length ? <div className="blog-grid">{publishedBlogPosts.map(post => <article className="blog-card" key={post.slug}>
-        <Link className="blog-card-image" href={`/blog/${post.slug}`} aria-label={`Read ${post.title}`}><Image src={post.featuredImage} alt={post.featuredImageAlt} fill sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw"/></Link>
-        <div className="blog-card-content"><time dateTime={post.publishedAt}>{formatBlogDate(post.publishedAt)}</time><h2><Link href={`/blog/${post.slug}`}>{post.title}</Link></h2><p>{post.description}</p><Link className="text-link" href={`/blog/${post.slug}`}>Read article <ArrowUpRight size={16}/></Link></div>
+        <Link className="blog-card-image" href={`/blog/${post.slug}`} aria-label={`Read ${post.listingTitle ?? post.title}`}>
+          <Image src={post.featuredImage} alt={post.featuredImageAlt} fill sizes="(max-width: 700px) 100vw, (max-width: 1034px) 47vw, 466px"/>
+        </Link>
+        <div className="blog-card-content">
+          <div className="blog-card-meta">
+            <span className="blog-card-avatar" aria-hidden="true"><UserRound size={19}/></span>
+            <div>
+              <span>{post.author}</span>
+              <time dateTime={post.publishedAt}>{formatBlogCardDate(post.publishedAt)}</time>
+            </div>
+          </div>
+          <h2><Link href={`/blog/${post.slug}`}>{post.listingTitle ?? post.title}</Link></h2>
+          <p>{post.description}</p>
+          <div className="blog-card-actions">
+            <Link className="text-link" href={`/blog/${post.slug}`}>Read Article <ArrowUpRight size={16} aria-hidden="true"/></Link>
+          </div>
+        </div>
       </article>)}</div> : <div className="blog-empty"><h2>Articles are coming soon</h2><p>We have not published any articles yet. Check back for updates and practical guidance from Ashutosh Trade.</p><Link className="text-link" href="/products">Explore products <ArrowUpRight size={16}/></Link></div>}
     </section>
   </div>;
 }
 
 const formatBlogDate = (date: string) => new Intl.DateTimeFormat("en-NP", { year:"numeric", month:"long", day:"numeric", timeZone:"UTC" }).format(new Date(`${date}T00:00:00Z`));
+const formatBlogCardDate = (date: string) => new Intl.DateTimeFormat("en-US", {
+  year: "numeric", month: "short", day: "numeric", timeZone: "UTC",
+}).format(new Date(`${date}T00:00:00Z`));
 
 function BlogArticle({post}:{post:BlogPost}) {
   return <article className="blog-article">

@@ -8,6 +8,7 @@ export type BlogBlock =
 export type BlogPost = {
   slug: string;
   title: string;
+  listingTitle?: string;
   description: string;
   featuredImage: string;
   featuredImageAlt: string;
@@ -22,6 +23,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "cleaning-supplies-in-kathmandu",
     title: "Cleaning Supplies in Kathmandu for Offices, Hotels, Schools and Healthcare Facilities",
+    listingTitle: "Cleaning Supplies in Kathmandu",
     description: "A practical guide to choosing cleaning chemicals, tools and machinery for offices, commercial buildings, hospitality, education and healthcare facilities.",
     featuredImage: "/assets/article-cleaning-supplies-kathmandu.jpg",
     featuredImageAlt: "Cleaning tools, machinery, chemicals, waste bins and housekeeping supplies",
