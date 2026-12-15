@@ -1105,6 +1105,9 @@ main{background:transparent}.site-header,.mega-menu{background:rgb(255 255 255/.
   color: #236b54;
 }
 
+.blog-card-actions .text-link:hover,
+.blog-card-actions .text-link:hover svg { color: #000; }
+
 @media (max-width: 700px) {
   .blog-page-hero { min-height: 360px; align-items: center; padding: 36px 0; }
   .blog-page-hero .page-hero-inner p { font-size: 1rem; letter-spacing: .18em; line-height: 1.65; }
