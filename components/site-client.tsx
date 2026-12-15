@@ -320,7 +320,7 @@ function Blog() {
           <div className="blog-card-meta">
             <span className="blog-card-avatar" aria-hidden="true"><UserRound size={19}/></span>
             <div>
-              <span>{post.author}</span>
+              <span className="blog-card-author">{post.author}</span>
               <div className="blog-card-date">
                 <time dateTime={post.publishedAt}>{formatBlogCardDate(post.publishedAt)}</time>
                 <span aria-hidden="true">·</span>
@@ -355,7 +355,7 @@ function estimateBlogReadTime(post: BlogPost) {
 function BlogArticle({post}:{post:BlogPost}) {
   return <div className="journal-page">
     <div className="journal-column">
-      <Link className="journal-back" href="/blog"><span aria-hidden="true">↖</span> Back to BLOG</Link>
+      <Link className="journal-back" href="/blog"><ArrowUpRight size={16} aria-hidden="true"/> Back to BLOG</Link>
       <article className="journal-paper">
         <header>
           <div className="journal-byline">
@@ -380,13 +380,13 @@ function BlogArticle({post}:{post:BlogPost}) {
               case "list":
                 return <ul key={index} role="list">{block.items.map(item => <li key={item}>{item}</li>)}</ul>;
               case "link":
-                return <p key={index} className="journal-resource"><Link href={block.href}>{block.label} <ArrowUpRight size={16} aria-hidden="true"/></Link></p>;
+                return <p key={index} className="journal-resource"><Link href={block.href} target="_blank" rel="noopener noreferrer">{block.label} <ArrowUpRight size={16} aria-hidden="true"/></Link></p>;
               default:
                 return <p key={index}>{block.text}</p>;
             }
           })}
         </div>
-        <Link className="journal-more" href="/blog"><span aria-hidden="true">↖</span> More articles</Link>
+        <Link className="journal-more" href="/blog"><ArrowUpRight size={16} aria-hidden="true"/> more Articles</Link>
       </article>
     </div>
   </div>;

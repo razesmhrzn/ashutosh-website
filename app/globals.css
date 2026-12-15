@@ -1052,6 +1052,8 @@ main{background:transparent}.site-header,.mega-menu{background:rgb(255 255 255/.
   font-size: inherit;
 }
 
+.blog-card-author { font-weight: 400; }
+
 .blog-card-date {
   display: flex;
   flex-wrap: wrap;
@@ -1154,6 +1156,7 @@ main{background:transparent}.site-header,.mega-menu{background:rgb(255 255 255/.
 .journal-body h2, .journal-body h3 { font-weight: 400; line-height: 1.25; }
 .journal-body h2 { margin: 44px 0 9px; font-size: clamp(26px, 3vw, 32px); }
 .journal-body h3 { margin: 26px 0 3px; font-size: 22px; }
+.journal-body h2 + h3 { margin-top: 8px; }
 .journal-body ul { list-style: none; padding: 0; margin: 0 0 16px; }
 .journal-body li { padding-inline-start: .65em; text-indent: -.65em; }
 .journal-body li::before { content: "– "; }
