@@ -1111,4 +1111,61 @@ main{background:transparent}.site-header,.mega-menu{background:rgb(255 255 255/.
   .blog-listing .blog-card-content { padding: 24px; }
   .blog-page .blog-card h2 { font-size: 1.625rem; }
 }
- .blog-article-body h3{font-size:clamp(1.18rem,2vw,1.4rem);line-height:1.35;color:#234b43;margin:30px 0 10px}
+.journal-page {
+  background: white;
+  color: #111;
+  font-family: "Lato", sans-serif;
+  font-weight: 300;
+}
+.journal-column { width: min(995px, calc(100% - 32px)); margin-inline: auto; }
+.journal-back, .journal-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  letter-spacing: .07em;
+}
+.journal-back { margin-block: 28px; }
+.journal-paper {
+  border: 1px solid #d9d9d9;
+  padding: 60px clamp(24px, 7vw, 104px) 26px;
+}
+.journal-byline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  font-size: 14px;
+}
+.journal-byline > span:nth-child(2) { font-weight: 400; }
+.journal-paper :is(h1,h2,h3) { font-family: inherit; font-style: normal; }
+.journal-paper h1 {
+  margin: 18px 0;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 300;
+  line-height: 1.14;
+  letter-spacing: -.02em;
+}
+.journal-summary { margin: 0 0 26px; font-size: clamp(20px, 2.4vw, 24px); line-height: 1.33; }
+.journal-photo { position: relative; aspect-ratio: 784 / 468; }
+.journal-photo img { object-fit: cover; object-position: center bottom; }
+.journal-body { margin-top: 26px; font-size: 18px; line-height: 1.52; }
+.journal-body p { margin: 0 0 6px; }
+.journal-body h2, .journal-body h3 { font-weight: 400; line-height: 1.25; }
+.journal-body h2 { margin: 44px 0 9px; font-size: clamp(26px, 3vw, 32px); }
+.journal-body h3 { margin: 26px 0 3px; font-size: 22px; }
+.journal-body ul { list-style: none; padding: 0; margin: 0 0 16px; }
+.journal-body li { padding-inline-start: .65em; text-indent: -.65em; }
+.journal-body li::before { content: "– "; }
+.journal-body p:has(+ ul) { margin-bottom: 0; font-weight: 400; }
+.journal-body .journal-resource { margin: 28px 0 0; }
+.journal-resource a { color: #237859; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.journal-resource svg { display: inline; vertical-align: baseline; }
+.journal-more { display: flex; width: fit-content; margin: 22px 0 0 auto; }
+.journal-back:hover, .journal-more:hover { text-decoration: underline; }
+@media (max-width: 600px) {
+  .journal-paper { padding: 28px 18px 20px; }
+  .journal-back { margin-block: 18px; }
+  .journal-body { font-size: 17px; }
+  .journal-photo { aspect-ratio: 4 / 3; }
+}

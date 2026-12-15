@@ -339,7 +339,6 @@ function Blog() {
   </div>;
 }
 
-const formatBlogDate = (date: string) => new Intl.DateTimeFormat("en-NP", { year:"numeric", month:"long", day:"numeric", timeZone:"UTC" }).format(new Date(`${date}T00:00:00Z`));
 const formatBlogCardDate = (date: string) => new Intl.DateTimeFormat("en-US", {
   year: "numeric", month: "short", day: "numeric", timeZone: "UTC",
 }).format(new Date(`${date}T00:00:00Z`));
@@ -354,10 +353,43 @@ function estimateBlogReadTime(post: BlogPost) {
 }
 
 function BlogArticle({post}:{post:BlogPost}) {
-  return <article className="blog-article">
-    <header className="page-hero"><div className="shell blog-article-header"><span className="eyebrow">Cleaning Supplies in Kathmandu</span><h1>The right Supplies for a Cleaner, Safer Facility</h1><p className="blog-article-description">{post.description}</p><div className="blog-byline"><span>By {post.author}</span><span aria-hidden="true">·</span><time dateTime={post.publishedAt}>{formatBlogDate(post.publishedAt)}</time></div></div></header>
-    <div className="shell blog-article-layout"><div className="blog-article-image"><Image src={post.featuredImage} alt={post.featuredImageAlt} fill priority sizes="(max-width: 800px) 100vw, 900px"/></div><div className="blog-article-body">{post.body.map((block,index) => block.type === "heading" ? (block.level === 3 ? <h3 key={index}>{block.text}</h3> : <h2 key={index}>{block.text}</h2>) : block.type === "list" ? <ul key={index}>{block.items.map(item=><li key={item}>{item}</li>)}</ul> : block.type === "link" ? <p key={index}><Link className="text-link" href={block.href}>{block.label} <ArrowUpRight size={16}/></Link></p> : <p key={index}>{block.text}</p>)}</div><Link className="text-link" href="/blog">← More articles</Link></div>
-  </article>;
+  return <div className="journal-page">
+    <div className="journal-column">
+      <Link className="journal-back" href="/blog"><span aria-hidden="true">↖</span> Back to BLOG</Link>
+      <article className="journal-paper">
+        <header>
+          <div className="journal-byline">
+            <span className="blog-card-avatar" aria-hidden="true"><UserRound size={19}/></span>
+            <span>{post.author}</span><span aria-hidden="true">·</span>
+            <time dateTime={post.publishedAt}>{formatBlogCardDate(post.publishedAt)}</time>
+            <span aria-hidden="true">·</span><span>{estimateBlogReadTime(post)} min read</span>
+          </div>
+          <h1>{post.listingTitle ?? post.title}</h1>
+          <p className="journal-summary">{post.description}</p>
+        </header>
+        <div className="journal-photo">
+          <Image src={post.featuredImage} alt={post.featuredImageAlt} fill priority sizes="(max-width: 850px) 95vw, 784px"/>
+        </div>
+        <div className="journal-body">
+          {post.body.map((block, index) => {
+            switch (block.type) {
+              case "heading": {
+                const Heading = block.level === 3 ? "h3" : "h2";
+                return <Heading key={index}>{block.text}</Heading>;
+              }
+              case "list":
+                return <ul key={index} role="list">{block.items.map(item => <li key={item}>{item}</li>)}</ul>;
+              case "link":
+                return <p key={index} className="journal-resource"><Link href={block.href}>{block.label} <ArrowUpRight size={16} aria-hidden="true"/></Link></p>;
+              default:
+                return <p key={index}>{block.text}</p>;
+            }
+          })}
+        </div>
+        <Link className="journal-more" href="/blog"><span aria-hidden="true">↖</span> More articles</Link>
+      </article>
+    </div>
+  </div>;
 }
 
 function Home({openConsult}:{openConsult:()=>void}) {
