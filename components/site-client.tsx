@@ -299,7 +299,7 @@ function Header({pathname,openConsult}:{pathname:string,openConsult:()=>void}) {
 
 function Blog() {
   return <div className="blog-page">
-    <section className="page-hero blog-page-hero"><Image className="blog-page-hero-image" src="/assets/blog-hero-cleaning-supervisor.png" alt="" fill priority sizes="100vw"/><div className="blog-page-hero-shade"/><div className="shell page-hero-inner"><span className="eyebrow">Ashutosh Trade journal</span><h1>The right Supplies for a Cleaner, Safer Facility</h1><p>Updates and practical ideas on housekeeping supplies, facility care and hygiene in Nepal.</p></div></section>
+    <section className="page-hero blog-page-hero"><Image className="blog-page-hero-image" src="/assets/blog-page-base.png" alt="" fill priority sizes="100vw"/><div className="blog-page-hero-shade"/><div className="shell page-hero-inner"><span className="eyebrow">Ashutosh Trade journal</span><h1>The right Supplies for a Cleaner, Safer Facility</h1><p>Updates and practical ideas on housekeeping supplies, facility care and hygiene in Nepal.</p></div></section>
     <section className="section shell" aria-label="Articles">
       {publishedBlogPosts.length ? <div className="blog-grid">{publishedBlogPosts.map(post => <article className="blog-card" key={post.slug}>
         <Link className="blog-card-image" href={`/blog/${post.slug}`} aria-label={`Read ${post.title}`}><Image src={post.featuredImage} alt={post.featuredImageAlt} fill sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw"/></Link>
