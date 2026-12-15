@@ -1108,6 +1108,20 @@ main{background:transparent}.site-header,.mega-menu{background:rgb(255 255 255/.
 .blog-card-actions .text-link:hover,
 .blog-card-actions .text-link:hover svg { color: #000; }
 
+.blog-resources {
+  display: block;
+  width: fit-content;
+  margin: 34px auto 0;
+  color: #237859;
+  font-size: 1.35rem;
+  font-weight: 400;
+  letter-spacing: .35em;
+  line-height: 1.3;
+  transition: color .2s ease;
+}
+
+.blog-resources:hover { color: #000; }
+
 @media (max-width: 700px) {
   .blog-page-hero { min-height: 360px; align-items: center; padding: 36px 0; }
   .blog-page-hero .page-hero-inner p { font-size: 1rem; letter-spacing: .18em; line-height: 1.65; }
@@ -1115,6 +1129,7 @@ main{background:transparent}.site-header,.mega-menu{background:rgb(255 255 255/.
   .blog-listing .blog-card-image { min-height: 0; aspect-ratio: 4 / 3; }
   .blog-listing .blog-card-content { padding: 24px; }
   .blog-page .blog-card h2 { font-size: 1.625rem; }
+  .blog-resources { margin-top: 28px; font-size: 1rem; letter-spacing: .25em; }
 }
 .journal-page {
   background: white;

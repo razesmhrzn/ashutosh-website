@@ -312,7 +312,7 @@ function Blog() {
       </div>
     </section>
     <section className="section shell blog-listing" aria-label="Articles">
-      {publishedBlogPosts.length ? <div className="blog-grid">{publishedBlogPosts.map(post => <article className="blog-card" key={post.slug}>
+      {publishedBlogPosts.length ? <><div className="blog-grid">{publishedBlogPosts.map(post => <article className="blog-card" key={post.slug}>
         <Link className="blog-card-image" href={`/blog/${post.slug}`} aria-label={`Read ${post.listingTitle ?? post.title}`}>
           <Image src={post.featuredImage} alt={post.featuredImageAlt} fill sizes="(max-width: 700px) 100vw, (max-width: 1034px) 47vw, 466px"/>
         </Link>
@@ -334,7 +334,7 @@ function Blog() {
             <Link className="text-link" href={`/blog/${post.slug}`}>Read Article <ArrowUpRight size={16} aria-hidden="true"/></Link>
           </div>
         </div>
-      </article>)}</div> : <div className="blog-empty"><h2>Articles are coming soon</h2><p>We have not published any articles yet. Check back for updates and practical guidance from Ashutosh Trade.</p><Link className="text-link" href="/products">Explore products <ArrowUpRight size={16}/></Link></div>}
+      </article>)}</div><Link className="blog-resources" href="/resources">&lt; RESOURCES &gt;</Link></> : <div className="blog-empty"><h2>Articles are coming soon</h2><p>We have not published any articles yet. Check back for updates and practical guidance from Ashutosh Trade.</p><Link className="text-link" href="/products">Explore products <ArrowUpRight size={16}/></Link></div>}
     </section>
   </div>;
 }
