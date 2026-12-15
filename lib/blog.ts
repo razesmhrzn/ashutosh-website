@@ -34,9 +34,9 @@ export const blogPosts: BlogPost[] = [
     body: [
       { type: "paragraph", text: "Keeping a workplace or public facility clean requires more than a few basic products. Offices, commercial buildings, hotels, schools, hospitals and clinics need the right combination of cleaning chemicals, tools and machinery for different surfaces, spaces and cleaning routines." },
       { type: "paragraph", text: "If you are searching for cleaning supplies in Kathmandu, Ashutosh Trade can help you explore practical options for everyday housekeeping and facility-maintenance requirements." },
-      { type: "link", href: "/products/cleaning-laundry-chemicals", label: "explore Cleaning & Laundry Chemicals" },
-      { type: "link", href: "/products/cleaning-tools-equipment", label: "browse Cleaning Tools & Safety Supplies" },
-      { type: "link", href: "/products/machinery-spare-parts", label: "view Cleaning Machinery & Spare Parts" },
+      { type: "link", href: "/products/cleaning-laundry-chemicals", label: "Explore Cleaning & Laundry Chemicals" },
+      { type: "link", href: "/products/cleaning-tools-equipment", label: "Browse Cleaning Tools & Safety Supplies" },
+      { type: "link", href: "/products/machinery-spare-parts", label: "View Cleaning Machinery & Spare Parts" },
       { type: "heading", text: "Choosing the Right Cleaning Supplies" },
       { type: "paragraph", text: "Every facility has different cleaning needs. A small office may require daily surface cleaning and washroom supplies, while a hotel or hospital may need structured cleaning equipment for bedrooms, corridors, washrooms and high-traffic areas." },
       { type: "paragraph", text: "Before purchasing, consider:" },

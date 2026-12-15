@@ -1167,6 +1167,8 @@ main{background:transparent}.site-header,.mega-menu{background:rgb(255 255 255/.
 .journal-body .journal-resource { margin: 28px 0 0; }
 .journal-resource a { color: #237859; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .journal-resource svg { display: inline; vertical-align: baseline; }
+.journal-resource a:hover,
+.journal-resource a:hover svg { color: #000; }
 .journal-more { display: flex; width: fit-content; margin: 22px 0 0 auto; }
 .journal-back:hover, .journal-more:hover { text-decoration: underline; }
 @media (max-width: 600px) {
