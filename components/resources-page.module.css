@@ -1,0 +1,81 @@
+.page {
+  background: #fff;
+  color: #111;
+  font-family: "Lato", var(--site-font), sans-serif;
+  font-weight: 300;
+}
+
+.hero {
+  height: clamp(128px, 23.54vw, 452px);
+  background: #f0efef;
+}
+
+.heroArt {
+  position: relative;
+  height: 100%;
+  max-width: 1920px;
+  margin-inline: auto;
+}
+
+.hero img { object-fit: cover; object-position: center bottom; }
+
+.library {
+  max-width: 994px;
+  padding-block: 34px 26px;
+}
+
+.library h2 {
+  margin: 0 0 25px;
+  color: #333;
+  font-family: inherit;
+  font-size: 1.5rem;
+  font-style: normal;
+  font-weight: 300;
+  letter-spacing: .2em;
+  line-height: 1.375;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.list {
+  display: grid;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 65.5fr) minmax(0, 34.5fr);
+  min-height: 230px;
+  border: 1px solid #d6d6d6;
+}
+
+.cardContent {
+  align-self: center;
+  padding: 24px clamp(24px, 4vw, 49px);
+}
+
+.cardTitle {
+  color: #237859;
+  font-size: 1.125rem;
+  font-weight: 400;
+  letter-spacing: .08em;
+}
+
+.cardTitle span { text-decoration: underline; text-underline-offset: 4px; }
+.cardTitle svg { display: inline; vertical-align: -.1em; }
+.cardTitle:hover { color: #000; }
+.cardImage { position: relative; }
+.cardImage img { object-fit: cover; object-position: center top; }
+.cardImage:focus-visible { outline-offset: -4px; }
+.back { margin-block: 26px 0; }
+
+@media (max-width: 640px) {
+  .library { padding-top: 25px; }
+  .library h2 { font-size: 1.05rem; }
+  .list { gap: 22px; }
+  .card { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .cardImage { aspect-ratio: 3 / 2; }
+}
