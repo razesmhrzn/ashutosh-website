@@ -21,7 +21,7 @@ export function ResourcesPage() {
       <div className={styles.hero}>
         <h1 className="sr-only">Resources</h1>
         <div className={styles.heroArt}>
-          <Image src="/assets/resources-banner.webp" alt="" fill priority sizes="(max-width: 1920px) 100vw, 1920px"/>
+          <Image src="/assets/resources-banner.png" alt="" fill priority sizes="(max-width: 1920px) 100vw, 1920px"/>
         </div>
       </div>
       <section className={`shell ${styles.library}`} aria-labelledby="resources-heading">
