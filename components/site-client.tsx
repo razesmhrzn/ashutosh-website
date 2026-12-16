@@ -161,12 +161,12 @@ const popularBrandScales:Record<string,number> = {
   "diversey-holdings-logo-png_seekl.png":.765, "Haylide.png":.8, "latest.png":.612, "Lizol_Logo_Bacteria__Viruses.png":.85, "logo.png":.6375, "Mr-Muscles-logo-1.png":.729,
   "Tide-Logo.png":.68, "softylogo2.png":.81, "Kuat.png":.595, "Unilever-Logo.png":.65025, "3840px-Godrej_Logo.svg.png":.729, "BAGMATI LOGO.png":.6375, "ecogenics.png":.92, "unilever-surf-excel.png":.85, "comfort.png":.7225, "Signora Ware logo.png":.9, "Hilltake.png":.72, "Aristo.png":.6375, "Karcher Logo.png":.75, "IPC logo.png":.75
 };
-const formSubmitEndpoint = "/api/send-enquiry";
+const formSubmitEndpoint = "https://formsubmit.co/ajax/aashutoshtrade@gmail.com";
 const isCurrent = (pathname:string, href:string) => href === "/" ? pathname === "/" : href === "/about-us" ? pathname === "/about-us" || pathname === "/about" : pathname === href || (href === "/products" && pathname.startsWith("/products/"));
 const resetPageScroll = () => window.scrollTo({top:0,left:0,behavior:"auto"});
 
 async function sendFormSubmission(payload:Record<string,unknown>) {
-  const response=await fetch(formSubmitEndpoint,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)});
+  const response=await fetch(formSubmitEndpoint,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({...payload,_captcha:"false"})});
   const data=await response.json().catch(()=>({})) as {success?:boolean;message?:string};
   if(!response.ok||data.success===false)throw new Error(data.message||"Your request could not be sent. Please try again.");
 }
