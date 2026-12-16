@@ -348,6 +348,7 @@ const formatBlogCardDate = (date: string) => new Intl.DateTimeFormat("en-US", {
 function estimateBlogReadTime(post: BlogPost) {
   const text = post.body.map(block => {
     if (block.type === "list") return block.items.join(" ");
+    if (block.type === "table") return [block.headers.join(" "), ...block.rows.map(row => row.join(" "))].join(" ");
     if (block.type === "link") return block.label;
     return block.text;
   }).join(" ").trim();
@@ -381,6 +382,8 @@ function BlogArticle({post}:{post:BlogPost}) {
               }
               case "list":
                 return <ul key={index} role="list">{block.items.map(item => <li key={item}>{item}</li>)}</ul>;
+              case "table":
+                return <div key={index} className="journal-table-wrap"><table className="journal-table"><thead><tr>{block.headers.map(header => <th scope="col" key={header}>{header}</th>)}</tr></thead><tbody>{block.rows.map((row, rowIndex) => <tr key={rowIndex}>{row.map((cell, cellIndex) => <td key={`${rowIndex}-${cellIndex}`}>{cell}</td>)}</tr>)}</tbody></table></div>;
               case "link":
                 return <p key={index} className="journal-resource"><Link href={block.href} target="_blank" rel="noopener noreferrer">{block.label} <ArrowUpRight size={16} aria-hidden="true"/></Link></p>;
               default:

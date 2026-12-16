@@ -1187,6 +1187,11 @@ main{background:transparent}.site-header,.mega-menu{background:rgb(255 255 255/.
 .journal-body li { padding-inline-start: .65em; text-indent: -.65em; }
 .journal-body li::before { content: "– "; }
 .journal-body p:has(+ ul) { margin-bottom: 0; font-weight: 400; }
+.journal-table-wrap { overflow-x: auto; margin: 18px 0 24px; }
+.journal-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: .9em; line-height: 1.4; }
+.journal-table th, .journal-table td { border: 1px solid #d6d6d6; padding: 9px 10px; text-align: left; vertical-align: top; }
+.journal-table th { background: #f5f5f5; font-weight: 400; }
+.journal-table td:not(:first-child), .journal-table th:not(:first-child) { text-align: right; }
 .journal-body .journal-resource { margin: 28px 0 0; }
 .journal-resource a { color: #237859; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .journal-resource svg { display: inline; vertical-align: baseline; }
