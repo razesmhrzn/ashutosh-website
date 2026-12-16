@@ -1024,7 +1024,7 @@ main{background:transparent}.site-header,.mega-menu{background:rgb(255 255 255/.
 
 .blog-listing {
   max-width: 994px;
-  padding-block: 34px 56px;
+  padding-block: 34px 36px;
 }
 
 .blog-listing .blog-grid { grid-template-columns: minmax(0, 1fr); }
@@ -1032,14 +1032,18 @@ main{background:transparent}.site-header,.mega-menu{background:rgb(255 255 255/.
 .blog-listing .blog-card {
   --blog-card-border: #d6d6d6;
   grid-template-columns: minmax(0, 47fr) minmax(0, 53fr);
-  height: 280px;
-  min-height: 0;
+  height: auto;
+  min-height: 296px;
   border-color: var(--blog-card-border);
 }
 
-.blog-listing .blog-card-image { height: 280px; min-height: 0; }
+.blog-listing .blog-card-image { height: auto; min-height: 0; }
 
-.blog-listing .blog-card-content { padding: 26px 54px 26px 48px; }
+.blog-listing .blog-card-content { padding: 26px 54px 20px 48px; }
+
+@media (min-width: 701px) {
+  .blog-listing .blog-card-image img { object-position: center top; }
+}
 
 .blog-card-meta {
   display: flex;
@@ -1111,16 +1115,12 @@ main{background:transparent}.site-header,.mega-menu{background:rgb(255 255 255/.
 .blog-card-actions .text-link:hover,
 .blog-card-actions .text-link:hover svg { color: #000; }
 
-@media (min-width: 701px) {
-  .blog-card-actions { margin-top: -6px; }
-}
-
 .blog-resources {
   display: block;
   width: fit-content;
   margin: 34px auto 0;
   color: #237859;
-  font-size: 1.35rem;
+  font-size: 1.4375rem;
   font-weight: 400;
   letter-spacing: .35em;
   line-height: 1.3;
@@ -1132,6 +1132,7 @@ main{background:transparent}.site-header,.mega-menu{background:rgb(255 255 255/.
 @media (max-width: 700px) {
   .blog-page-hero { min-height: 360px; align-items: center; padding: 36px 0; }
   .blog-page-hero .page-hero-inner p { font-size: 1rem; letter-spacing: .18em; line-height: 1.65; }
+  .blog-listing { padding-bottom: 56px; }
   .blog-listing .blog-card { grid-template-columns: minmax(0, 1fr); height: auto; min-height: 0; }
   .blog-listing .blog-card-image { height: auto; min-height: 0; aspect-ratio: 4 / 3; }
   .blog-listing .blog-card-content { padding: 24px; }
