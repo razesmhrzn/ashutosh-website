@@ -995,8 +995,8 @@ main{background:transparent}.site-header,.mega-menu{background:rgb(255 255 255/.
 .blog-listing-header .desktop-nav .nav-combo > a,
 .blog-listing-header .mobile-nav a,
 .blog-listing-header .mobile-nav summary {
-  font-family: "Lato", var(--site-font), sans-serif;
-  font-weight: 300;
+  font-family: var(--site-font);
+  font-weight: 600;
 }
 
 .blog-page-hero {
