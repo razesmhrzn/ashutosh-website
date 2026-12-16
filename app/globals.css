@@ -1119,6 +1119,7 @@ main{background:transparent}.site-header,.mega-menu{background:rgb(255 255 255/.
 .blog-resources {
   display: block;
   width: fit-content;
+  padding-block: 18px;
   margin: 34px auto 0;
   color: #237859;
   font-size: 1.4375rem;
