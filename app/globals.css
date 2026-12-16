@@ -1145,6 +1145,7 @@ main{background:transparent}.site-header,.mega-menu{background:rgb(255 255 255/.
   color: #111;
   font-family: "Lato", sans-serif;
   font-weight: 300;
+  padding-bottom: 18px;
 }
 .journal-column { width: min(995px, calc(100% - 32px)); margin-inline: auto; }
 .journal-back, .journal-more {
