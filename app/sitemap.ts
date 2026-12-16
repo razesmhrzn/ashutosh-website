@@ -4,7 +4,7 @@ import { publishedBlogPosts } from "@/lib/blog";
 import { siteUrl } from "@/lib/site-url";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPages = ["/", "/about-us", "/products", "/blog", "/contact"];
+  const staticPages = ["/", "/about-us", "/products", "/blog", "/resources", "/contact"];
   const categoryPages = categories.map(category => `/products/${category.slug}`);
 
   const pageEntries = [...staticPages, ...categoryPages].map(pathname => ({

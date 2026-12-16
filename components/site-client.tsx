@@ -12,6 +12,7 @@ import {
 import { categories, categoryBySlug, consultationMessage, productById, products, type Product } from "@/lib/site-data";
 import { business } from "@/lib/business-config";
 import { blogPostBySlug, publishedBlogPosts, type BlogPost } from "@/lib/blog";
+import { ResourcesPage } from "@/components/resources-page";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -251,6 +252,7 @@ export function SiteClient({ pathname }:{pathname:string}) {
       {(pathname === "/about-us" || pathname === "/about") && <About openConsult={openConsult}/>}
       {pathname === "/products" && <ProductsOverview openConsult={openConsult}/>}
       {pathname === "/blog" && <Blog/>}
+      {pathname === "/resources" && <ResourcesPage/>}
       {pathname.startsWith("/blog/") && <BlogArticle post={blogPostBySlug[pathname.slice(6)]}/>}
       {pathname === "/contact" && <Contact openConsult={openConsult}/>} 
       {pathname === "/privacy-policy" && <LegalPage kind="privacy"/>}
@@ -274,7 +276,7 @@ function Header({pathname,openConsult}:{pathname:string,openConsult:()=>void}) {
   },[]);
   return <>
     <a className="skip-link" href="#main-content">Skip to main content</a>
-    <header className={pathname === "/blog" ? "site-header blog-listing-header" : "site-header"}>
+    <header className={pathname === "/blog" || pathname === "/resources" ? "site-header blog-listing-header" : "site-header"}>
       <Link className="brand logo-brand" href="/" aria-label="Ashutosh Trade home"><Image src="/assets/ashutosh-trade-logo.png" width={652} height={179} priority alt="Ashutosh Trade"/></Link>
       <nav className="desktop-nav" aria-label="Main navigation">
         <Link href="/" aria-current={pathname==="/"?"page":undefined} onClick={resetPageScroll}>HOME</Link>
@@ -283,7 +285,7 @@ function Header({pathname,openConsult}:{pathname:string,openConsult:()=>void}) {
           <div className="nav-combo"><Link href="/products" aria-current={isCurrent(pathname,"/products")?"page":undefined} onClick={resetPageScroll}>PRODUCTS</Link><button type="button" aria-label="Show product categories" aria-expanded={productsOpen} aria-controls="product-mega-menu" onMouseEnter={()=>setProductsOpen(true)} onFocus={()=>setProductsOpen(true)} onClick={()=>setProductsOpen(true)}><ChevronDown size={17}/></button></div>
           {productsOpen&&<div className="mega-menu" id="product-mega-menu"><div className="mega-links">{productNavigationCategories.map(c=><Link key={c.slug} href={`/products/${c.slug}`} aria-current={pathname===`/products/${c.slug}`?"page":undefined} onClick={()=>setProductsOpen(false)}><span className="category-mini"><Icon name={c.icon} size={19} strokeWidth={1.35}/></span><span className="mega-link-label"><span>{navigationCategoryName(c.slug,c.shortName)}</span></span></Link>)}</div></div>}
         </div>
-        <Link href="/blog" aria-current={pathname.startsWith("/blog")?"page":undefined} onClick={resetPageScroll}>BLOG</Link>
+        <Link href="/blog" aria-current={pathname.startsWith("/blog") ? "page" : pathname === "/resources" ? "location" : undefined} onClick={resetPageScroll}>BLOG</Link>
         <Link href="/contact" aria-current={pathname==="/contact"?"page":undefined} onClick={resetPageScroll}>CONTACT</Link>
       </nav>
       <Sheet>
@@ -334,7 +336,7 @@ function Blog() {
             <Link className="text-link" href={`/blog/${post.slug}`}>Read Article <ArrowUpRight size={16} aria-hidden="true"/></Link>
           </div>
         </div>
-      </article>)}</div><Link className="blog-resources" href="/resources">&lt; RESOURCES &gt;</Link></> : <div className="blog-empty"><h2>Articles are coming soon</h2><p>We have not published any articles yet. Check back for updates and practical guidance from Ashutosh Trade.</p><Link className="text-link" href="/products">Explore products <ArrowUpRight size={16}/></Link></div>}
+      </article>)}</div><a className="blog-resources" href="/resources">&lt; RESOURCES &gt;</a></> : <div className="blog-empty"><h2>Articles are coming soon</h2><p>We have not published any articles yet. Check back for updates and practical guidance from Ashutosh Trade.</p><Link className="text-link" href="/products">Explore products <ArrowUpRight size={16}/></Link></div>}
     </section>
   </div>;
 }
