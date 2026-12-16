@@ -1111,6 +1111,10 @@ main{background:transparent}.site-header,.mega-menu{background:rgb(255 255 255/.
 .blog-card-actions .text-link:hover,
 .blog-card-actions .text-link:hover svg { color: #000; }
 
+@media (min-width: 701px) {
+  .blog-card-actions { margin-top: -6px; }
+}
+
 .blog-resources {
   display: block;
   width: fit-content;
