@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { categories, categoryBySlug, consultationMessage, productById, products, type Product } from "@/lib/site-data";
 import { business } from "@/lib/business-config";
+import { siteUrl } from "@/lib/site-url";
 import { blogPostBySlug, publishedBlogPosts, type BlogPost } from "@/lib/blog";
 import { ResourcesPage } from "@/components/resources-page";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -176,6 +177,13 @@ declare global { interface Document { modelContext?: { registerTool:(tool:unknow
 export function SiteClient({ pathname }:{pathname:string}) {
   const [consultOpen,setConsultOpen] = useState(false);
   const openConsult = () => setConsultOpen(true);
+  const websiteStructuredData = pathname === "/" ? {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Ashutosh Trade",
+    alternateName: "Ashutosh Trade Nepal",
+    url: `${siteUrl}/`,
+  } : null;
 
   useEffect(() => {
     if (window.location.hash) return;
@@ -245,6 +253,7 @@ export function SiteClient({ pathname }:{pathname:string}) {
   },[pathname]);
 
   return <>
+    {websiteStructuredData && <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(websiteStructuredData)}}/>}
     <div className="page-background" aria-hidden="true"/>
     <Header pathname={pathname} openConsult={openConsult}/>
     <main id="main-content">

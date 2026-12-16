@@ -9,7 +9,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: "Ashutosh Trade | Housekeeping & Facility Supplies in Nepal", template: "%s" },
   description: "Explore housekeeping supplies, facility products, cleaning machinery and related product categories from Ashutosh Trade in Kathmandu, Nepal.",
-  icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
+  applicationName: "Ashutosh Trade",
+  creator: "Ashutosh Trade",
+  publisher: "Ashutosh Trade",
+  openGraph: { siteName: "Ashutosh Trade", type: "website", locale: "en_NP" },
+  icons: { icon: [{ url: "/logo-asts.jpg", type: "image/jpeg", sizes: "816x816" }], shortcut: "/logo-asts.jpg" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
