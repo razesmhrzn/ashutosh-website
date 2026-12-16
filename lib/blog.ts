@@ -117,7 +117,7 @@ export const blogPosts: BlogPost[] = [
     featuredImage: "/assets/article-dilution-cleaning-chemicals.jpg",
     featuredImageAlt: "Four laboratory beakers showing different blue liquid concentrations",
     publishedAt: "2026-12-16",
-    author: "Mamata Malla",
+    author: "Rajesh Maharjen",
     seoTitle: "Dilution in Cleaning Chemicals | Ashutosh Trade Nepal",
     metaDescription: "Learn why correct dilution in cleaning chemicals matters, how to calculate ratios and how facilities can improve safety, cleaning and costs.",
     body: [
@@ -167,7 +167,6 @@ export const blogPosts: BlogPost[] = [
       { type: "heading", level: 3, text: "Looking for the Right Cleaning Chemicals?" },
       { type: "paragraph", text: "Ashutosh Trade helps businesses explore suitable housekeeping chemicals, cleaning tools, facility supplies and professional cleaning machinery according to their operational requirements." },
       { type: "link", href: "/products/cleaning-laundry-chemicals", label: "Explore Our Cleaning Chemicals" },
-      { type: "link", href: "https://buy.ashutoshtrade.com.np/", label: "Request a Quotation" },
     ],
   },
 ];
