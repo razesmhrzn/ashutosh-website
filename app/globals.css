@@ -1012,6 +1012,7 @@ main{background:transparent}.site-header,.mega-menu{background:rgb(255 255 255/.
   font-weight: 300;
   line-height: 1.42;
   letter-spacing: .28em;
+  transform: scaleX(.95);
 }
 
 @media (min-width: 900px) {
