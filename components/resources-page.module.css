@@ -70,7 +70,7 @@
 .cardImage { position: relative; }
 .cardImage img { object-fit: cover; object-position: center top; }
 .cardImage:focus-visible { outline-offset: -4px; }
-.back { margin-block: 26px 0; }
+.back { margin-block: 26px 18px; }
 
 @media (max-width: 640px) {
   .library { padding-top: 25px; }
